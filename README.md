@@ -1,6 +1,6 @@
 # ZSvirt documentation site
 
-The bilingual documentation source for [docs.zsvirt.io](https://docs.zsvirt.io), built with Next.js and Fumadocs. The product website is [zsvirt.io](https://zsvirt.io). Chinese documentation lives at `/docs`; English documentation lives at `/en/docs`. `/` opens the Chinese documentation entry. Documentation, assets and search are served by the documentation domain. No Google Analytics or official-site tracking is enabled.
+The bilingual documentation source for [docs.zsvirt.io](https://docs.zsvirt.io), built with Next.js and Fumadocs. The product website is [zsvirt.io](https://zsvirt.io). Chinese documentation lives at `/docs`; English documentation lives at `/en/docs`. `/` opens the Chinese documentation entry. Documentation, assets and search are served by the documentation domain. Google Analytics runs only on the official HTTPS origin in production builds configured with `NEXT_PUBLIC_GOOGLE_ANALYTICS_ID`.
 
 ## Requirements and installation
 

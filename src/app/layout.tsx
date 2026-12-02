@@ -1,5 +1,6 @@
 import { DevConsoleFilter } from '@/components/dev-console-filter';
 import { AppProviders } from '@/components/app-providers';
+import { GoogleTag } from '@/components/google-tag';
 import type { ReactNode } from 'react';
 import './global.css';
 import './zsphere-foundation.css';
@@ -7,6 +8,9 @@ import './zsphere-shell.css';
 import './zsphere-content.css';
 import './zsphere-api.css';
 
+const googleAnalyticsId = process.env.NODE_ENV === 'production'
+  ? process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID
+  : undefined;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -22,6 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           {children}
         </AppProviders>
+        {googleAnalyticsId && <GoogleTag measurementId={googleAnalyticsId} />}
       </body>
     </html>
   );
