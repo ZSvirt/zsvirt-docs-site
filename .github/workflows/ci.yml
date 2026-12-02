@@ -21,6 +21,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       DOC_SEARCH_SOURCE_COMMIT: ${{ github.sha }}
+      NEXT_PUBLIC_GOOGLE_ANALYTICS_ID: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'ZSvirt/zsvirt-docs-site' && 'G-9468M8NQX3' || '' }}
       NODE_OPTIONS: --max-old-space-size=6144
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

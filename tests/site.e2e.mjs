@@ -5,6 +5,7 @@ import { chromium, expect } from '@playwright/test';
 const base = new URL(process.env.DOC_SITE_URL ?? 'http://127.0.0.1:4322');
 assert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname), 'Site E2E must target a local server');
 const canonicalOrigin = 'https://docs.zsvirt.io';
+const measurementId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
 const editPrefix = 'https://github.com/ZSvirt/zsvirt-docs-site/edit/main/';
 const browser = await chromium.launch({ headless: true });
 try {
@@ -39,7 +40,23 @@ try {
     assert.ok(sourcePath.includes(path.startsWith('/en/') ? '/en/' : '/zh/'));
     if (path.includes('install-zsphere')) assert.ok(sourcePath.endsWith('/install-zsvirt/index.mdx'));
   }
-  assert.deepEqual(analytics, [], 'Public documentation must not send analytics');
+  assert.deepEqual(analytics, [], 'Local previews must not send analytics');
+
+  // Serve the preview build at the official origin inside the browser.
+  await context.route(`${canonicalOrigin}/**`, async (route) => {
+    const url = new URL(route.request().url());
+    url.protocol = base.protocol;
+    url.host = base.host;
+    await route.fulfill({ response: await route.fetch({ url: url.href }) });
+  });
+  const official = await page.goto(`${canonicalOrigin}/docs`, { waitUntil: 'networkidle' });
+  assert.equal(official.status(), 200);
+  assert.deepEqual(analytics, measurementId
+    ? [`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`]
+    : []);
+  const configuredIds = await page.evaluate(() =>
+    window.dataLayer?.filter((entry) => entry[0] === 'config').map((entry) => entry[1]) ?? []);
+  assert.deepEqual(configuredIds, measurementId ? [measurementId] : []);
   assert.deepEqual(errors, []);
   const robots = await fetch(new URL('/robots.txt', base));
   assert.equal(robots.status, 200);

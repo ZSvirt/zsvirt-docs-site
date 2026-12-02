@@ -12,6 +12,8 @@ The baseline is fetched from the fixed HTTPS URL `https://docs.zsvirt.io/release
 
 This reduces GitHub artifact and ECS transfer volume, not build computation: every release still builds and validates the whole site. Shared navigation or assets can legitimately change files across multiple documentation domains.
 
+The official release workflow sets `NEXT_PUBLIC_GOOGLE_ANALYTICS_ID` during the build. Set this variable to the official measurement ID before `pnpm build` when preparing a manual release for `https://docs.zsvirt.io`.
+
 Local deployment uses the same client:
 
 ```sh
