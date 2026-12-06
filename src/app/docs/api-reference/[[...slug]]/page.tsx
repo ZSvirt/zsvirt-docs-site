@@ -1,4 +1,5 @@
 import { DocEditLink } from '@/components/doc-edit-link';
+import { DocPageContent } from '@/components/doc-page-content';
 import { documentEditUrl, documentMetadata } from '@/lib/document-links';
 import { getMDXComponents } from '@/components/mdx';
 import { LocaleSwitcher } from '@/components/locale-switcher';
@@ -11,7 +12,7 @@ import { docsLayoutOptions } from '@/lib/layout.shared';
 import { getScopedPageTree } from '@/lib/scoped-tree';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPage } from 'fumadocs-ui/layouts/docs/page';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -41,15 +42,13 @@ export default async function Page(props: ApiDocsPageProps) {
         full
         tableOfContent={{ enabled: false }}
       >
-        <DocsTitle>{page.data.title}</DocsTitle>
-        <DocsDescription>{page.data.description}</DocsDescription>
-        <DocsBody>
+        <DocPageContent locale="zh" title={page.data.title} description={page.data.description}>
           <MDX
             components={getMDXComponents({
               a: createRelativeLink(apiSource, page),
             })}
           />
-        </DocsBody>
+        </DocPageContent>
         <DocEditLink locale="zh" href={documentEditUrl('api-reference', page)}>在 GitHub 上编辑此页</DocEditLink>
       </DocsPage>
     </DocsLayout>

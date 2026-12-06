@@ -5,6 +5,104 @@
   color: var(--zsphere-copy);
 }
 
+.doc-download-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-block: 24px;
+  padding-block: 24px;
+  padding-inline: 28px clamp(100px, 25%, 164px);
+  border: 1px solid var(--zsphere-brand-base);
+  border-radius: var(--docs-radius-card);
+  background: var(--zsphere-brand-base);
+  color: #fff;
+}
+
+.dark .doc-download-card {
+  border-color: #427b9e;
+  background: #124b74;
+}
+
+#nd-page > p + .doc-download-card {
+  margin-block-start: 0;
+}
+
+.doc-download-card::before {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 50%;
+  inset-inline-end: 18px;
+  width: min(21%, 132px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  background: rgb(255 255 255 / 17%);
+  /* The mark occupies the first square of the horizontal logo. */
+  mask: url('/brand/logo-horizen.svg') left center / auto 100% no-repeat;
+  pointer-events: none;
+  content: '';
+}
+
+.doc-download-card__title {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.doc-download-card__description {
+  margin-block: 6px 16px;
+  color: #e4f1fa;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.doc-download-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--docs-radius-control);
+  background: #fff;
+  color: #004a81;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.doc-download-card__link > svg {
+  flex: none;
+}
+
+.doc-download-card__link:hover {
+  background: #e2f0fa;
+}
+
+.doc-download-card__link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (width < 480px) {
+  .doc-download-card {
+    margin-block: 20px;
+    padding: 20px;
+  }
+
+  .doc-download-card__title {
+    font-size: 1.4375rem;
+  }
+
+  .doc-download-card::before {
+    inset-block: auto -10px;
+    inset-inline-end: -2px;
+    width: 76px;
+    transform: none;
+  }
+}
+
 /* Secondary contribution action, separated from page navigation. */
 .doc-edit-footer {
   width: 100%;
@@ -258,7 +356,7 @@
   margin-top: 32px;
 }
 
-#nd-page > p + .prose {
+#nd-page > :is(p, .doc-download-card) + .prose {
   margin-top: 0;
 }
 

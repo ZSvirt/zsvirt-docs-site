@@ -573,12 +573,14 @@
   }
 }
 
-@media (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1279px) {
   #nd-page.api-docs-page {
-    width: calc(100% - 48px);
-    margin-right: auto;
-    margin-left: auto;
+    width: calc(var(--fd-layout-width) - var(--fd-sidebar-width));
+    margin-left: calc(32px + var(--fd-sidebar-width));
   }
+}
+
+@media (max-width: 1279px) {
   #nd-page.api-docs-page > :is(h1, p, .prose) {
     width: 100%;
     max-width: none;
@@ -615,7 +617,7 @@
 
 @media (max-width: 1023px) {
   #nd-page.api-docs-page {
-    width: 100%;
+    width: var(--fd-layout-width);
     max-width: 768px;
     margin: 104px auto 0;
     padding: 24px 24px 80px;

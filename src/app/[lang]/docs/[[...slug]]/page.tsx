@@ -1,4 +1,5 @@
 import { DocEditLink } from '@/components/doc-edit-link';
+import { DocPageContent } from '@/components/doc-page-content';
 import { documentEditUrl, documentMetadata } from '@/lib/document-links';
 import { getMDXComponents } from '@/components/mdx';
 import { DocRedirect } from '@/components/doc-redirect';
@@ -11,7 +12,7 @@ import { getScopedPageTree } from '@/lib/scoped-tree';
 import { source, toSourceDocSlug } from '@/lib/source';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { DocsPage } from 'fumadocs-ui/layouts/docs/page';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -57,15 +58,18 @@ export default async function Page(props: LocalizedDocsPageProps) {
         full={slug?.length ? page.data.full : true}
         tableOfContent={{ enabled: Boolean(slug?.length) }}
       >
-        <DocsTitle>{page.data.title}</DocsTitle>
-        <DocsDescription>{page.data.description}</DocsDescription>
-        <DocsBody>
+        <DocPageContent
+          locale={lang}
+          title={page.data.title}
+          description={page.data.description}
+          showDownloadCard={Boolean(slug?.length)}
+        >
           <MDX
             components={getMDXComponents({
               a: createRelativeLink(source, page),
             })}
           />
-        </DocsBody>
+        </DocPageContent>
         <DocEditLink locale={lang} href={documentEditUrl('docs', page)}>Edit this page on GitHub</DocEditLink>
       </DocsPage>
     </DocsLayout>
