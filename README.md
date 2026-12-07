@@ -1,10 +1,16 @@
 # ZSvirt documentation site
 
-The bilingual documentation source for [docs.zsvirt.io](https://docs.zsvirt.io), built with Next.js and Fumadocs. The product website is [zsvirt.io](https://zsvirt.io). Chinese documentation lives at `/docs`; English documentation lives at `/en/docs`. `/` opens the Chinese documentation entry. Documentation, assets and search are served by the documentation domain. Google Analytics runs only on the official HTTPS origin in production builds configured with `NEXT_PUBLIC_GOOGLE_ANALYTICS_ID`.
+This repository contains the bilingual ZSvirt product documentation and API reference. Next.js and Fumadocs build static pages from MDX. A Node.js service uses Orama for keyword search in both languages.
+
+The root URL opens the Chinese documentation entry. [简体中文](https://docs.zsvirt.io/docs) · [English](https://docs.zsvirt.io/en/docs)
+
+Product information and downloads are on the main website. [zsvirt.io](https://zsvirt.io)
 
 ## Requirements and installation
 
-Use Node.js **26.13.1** (see [`.node-version`](.node-version)) and pnpm **10.30.3**. Python 3 is needed only for the authoring utilities and their tests.
+Use Node.js **26.13.1** and pnpm **10.30.3**. The repository pins these versions in [.node-version](.node-version) and [package.json](package.json).
+
+Python 3 is required for the Terraform authoring tools and `pnpm test:terraform`.
 
 ```sh
 git clone https://github.com/ZSvirt/zsvirt-docs-site.git
@@ -14,7 +20,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open `http://127.0.0.1:4322`. The development launcher starts Next.js and the search service together. Run all commands from this repository root; no sibling checkout or Nx workspace is required.
+Open `http://127.0.0.1:4322`. The development launcher starts Next.js and the search service together and refreshes the search snapshot when content changes. The repository is self-contained for local development.
 
 ## Checks, build and preview
 
@@ -26,7 +32,7 @@ pnpm build
 pnpm preview
 ```
 
-`pnpm preview` serves the production export and search at `http://127.0.0.1:4322`. Keep it running while executing browser checks in another terminal:
+`pnpm preview` serves the production export and search together at `http://127.0.0.1:4322`. Keep the preview running while you install Chromium and run the browser checks in a second terminal.
 
 ```sh
 pnpm exec playwright install chromium
@@ -34,13 +40,11 @@ pnpm test:site:e2e
 pnpm test:search:e2e
 ```
 
-`DOC_SITE_URL` selects a different loopback preview URL for those checks. `DOC_SITE_HOST` and `DOC_SITE_PORT` configure the local dev/preview listener. `DOC_SEARCH_HOST` and `DOC_SEARCH_PORT` configure the development search listener (defaults: `127.0.0.1:4323`).
+`DOC_SITE_HOST` and `DOC_SITE_PORT` configure the loopback listener for development and preview. Set `DOC_SITE_URL` for the browser checks when using a different preview address.
 
-The build writes static HTML, RSC payloads, `_next` assets, images, `sitemap.xml` and `robots.txt` to `out/`. The combined bilingual search snapshot is emitted at `out/docs/search-index.json` and used by the runtime. `out/_doc-search/` contains the bundled `server.mjs`, `runtime.json` and `THIRD-PARTY-LICENSES.txt`. `.source/`, `.next/`, `out/` and `test-results/` are generated artifacts, not document sources.
+The build writes static HTML, React Server Component payloads, `_next/` assets, images, `sitemap.xml` and `robots.txt` to `out/`. The `.source/`, `.next/`, `.search/`, `out/` and `test-results/` directories are generated locally.
 
-For a release build, set `DOC_SEARCH_SOURCE_COMMIT` to the full source Git SHA before `pnpm build`. This records provenance in search runtime metadata. Use `pnpm release:package --commit <full-SHA> --base-manifest <path>` to package only changed files against an explicit release manifest, and `pnpm release:verify --source out` to verify complete output. Deployment operations use `pnpm run deploy -- prepare|check|upgrade|rollback`; `prepare` obtains the live baseline over SSH and packages the local build. CI still builds the entire site but transfers only the delta through GitHub artifacts and ECS. See [deploy/README.md](deploy/README.md) for initial provisioning and the required receiver protocol update. Production credentials belong in deployment secrets, never in this repository or a public pull request.
-
-## Search
+## Search and hosting
 
 After building, run the search service independently:
 
@@ -50,24 +54,39 @@ curl 'http://127.0.0.1:4323/health'
 curl 'http://127.0.0.1:4323/api/search?query=QueryBackupStorage&locale=en'
 ```
 
-`DOC_SEARCH_SNAPSHOT` can select an explicit snapshot file. Production hosting must route `/api/search` to the search service on the same documentation origin; serving `out/` alone does not provide interactive search. The preview command already integrates both. Search indexes stay on the server rather than being downloaded by the browser.
+Search uses the bilingual snapshot at `out/docs/search-index.json`. `DOC_SEARCH_HOST` and `DOC_SEARCH_PORT` configure the development or standalone search listener, and `DOC_SEARCH_SNAPSHOT` selects a different input file for a standalone search process. The production build bundles the search server, runtime metadata and third-party notices under `out/_doc-search/`.
 
-Canonical and alternate-language URLs use `https://docs.zsvirt.io`. Main-site navigation uses `https://zsvirt.io`; `NEXT_PUBLIC_MAIN_SITE_BASE_URL` may override that origin at build time for another installation.
+The browser sends queries to `/api/search` on the documentation origin. To host the production build, serve `out/`, route `/api/search` to the private search listener, and deny public access to `/_doc-search/`. [Deployment guide](deploy/README.md)
+
+Canonical and alternate-language URLs use `https://docs.zsvirt.io`. Navigation to the main site defaults to `https://zsvirt.io` and can be configured at build time with `NEXT_PUBLIC_MAIN_SITE_BASE_URL`. Google Analytics runs only on the official HTTPS documentation origin in production builds configured with `NEXT_PUBLIC_GOOGLE_ANALYTICS_ID`.
+
+## Production releases
+
+Pull requests run tests, type checks, a full production build, and browser tests for pages and search. In the official repository, pushes to `main` and manual runs on `main` can deploy to ECS after those checks pass. [Documentation CI](.github/workflows/ci.yml)
+
+CI builds the whole site and packages new and changed files against the live release manifest. On ECS, the receiver assembles and verifies a complete release, activates it, and checks the site and search. A failed activation restores the previous release.
+
+After acceptance, `prune` keeps the current release and its previous rollback version and removes all other versioned release directories. The `releases_pruned` receipt lists the removed versions and the free space before and after cleanup. If cleanup fails, CI reports a failure and the accepted release stays active.
+
+To confirm which commit is live, compare the workflow commit with `sourceCommit` in the public manifest. [Live release manifest](https://docs.zsvirt.io/release-manifest.json)
+
+For manual `prepare`, `check`, `upgrade`, `prune` and `rollback` commands, release packaging and receiver setup, see the [deployment guide](deploy/README.md). Use `pnpm release:verify --source out` to verify an output directory whose manifest has already been generated by packaging.
 
 ## Content and contributions
 
-- `content/docs/{zh,en}/`: guides and tutorials.
-- `content/api-reference/{zh,en}/`: API documentation.
-- `public/docs/`: documentation images; `public/brand/`: brand assets.
-- `src/`: layouts, navigation, metadata and document components.
-- `search-runtime/`: server-side bilingual search.
+- [content/docs/](content/docs/) holds guides and tutorials under `zh/` and `en/`.
+- [content/api-reference/](content/api-reference/) holds API documentation in both languages.
+- [public/docs/](public/docs/) holds documentation images, and [public/brand/](public/brand/) holds brand assets.
+- [src/](src/) holds routes, layouts, metadata and document components. [Styles guide](src/app/README.md)
+- [search-runtime/](search-runtime/) holds the server-side search implementation.
 
-Use each page's GitHub edit link to edit its actual source file, including language and `index.mdx`. Public section names may differ from source directory names: `install-zsphere` maps to `install-zsvirt`, and `terraform-for-zsphere` maps to `terraform-for-zsvirt`. Preserve those mappings when editing links. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow and [SECURITY.md](SECURITY.md) for private vulnerability reporting. Existing copyright and license notices must be retained.
+Use the page’s GitHub edit link to find its source file. The public section slugs `install-zsphere` and `terraform-for-zsphere` map to `install-zsvirt` and `terraform-for-zsvirt` on disk. When adding or moving a page, update the relevant `meta.json` to keep navigation in sync.
 
-The shared `DocEditLink` renders the contribution action below each article in both languages and API references. Keep it left-aligned with the content, with a small edit icon, theme-aware hover and keyboard focus, and a divider before page navigation.
-GitHub edit links open in a new tab so readers can keep their place in the documentation. An external-link icon and localized screen-reader text announce this behavior; links use `rel="noopener noreferrer"`.
+Start new guides from the [content templates](content-templates/). For the contribution workflow and private vulnerability reporting, see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
-The Terraform authoring tools accept an explicit provider checkout:
+### Terraform reference
+
+The Terraform authoring tools accept an explicit provider checkout.
 
 ```sh
 python3 scripts/convert-terraform-docs.py --source-root /path/to/provider-checkout --check
