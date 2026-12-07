@@ -4,13 +4,12 @@ The bilingual documentation source for [docs.zsvirt.io](https://docs.zsvirt.io),
 
 ## Requirements and installation
 
-Use Node.js matching `^22.23.4 || ^24.22.1 || ^26.12.1` and pnpm **10.30.3**, as declared in `package.json`. Python 3 is needed only for the authoring utilities and their tests.
+Use Node.js **26.13.1** (see [`.node-version`](.node-version)) and pnpm **10.30.3**. Python 3 is needed only for the authoring utilities and their tests.
 
 ```sh
 git clone https://github.com/ZSvirt/zsvirt-docs-site.git
 cd zsvirt-docs-site
-corepack enable
-corepack prepare pnpm@10.30.3 --activate
+npm install --global pnpm@10.30.3
 pnpm install --frozen-lockfile
 pnpm dev
 ```
