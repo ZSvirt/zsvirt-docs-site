@@ -8,7 +8,7 @@ import { assertCommit, assertSafePath, DIGEST_PATTERN, digestFile, writeBaseMani
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const [action, ...extra] = process.argv.slice(2).filter((value) => value !== '--');
-if (!['prepare', 'check', 'upgrade', 'rollback'].includes(action) || extra.length) throw new Error('Usage: pnpm run deploy -- prepare|check|upgrade|rollback');
+if (!['prepare', 'check', 'upgrade', 'prune', 'rollback'].includes(action) || extra.length) throw new Error('Usage: pnpm run deploy -- prepare|check|upgrade|prune|rollback');
 const host = process.env.DOCS_DEPLOY_HOST;
 const user = process.env.DOCS_DEPLOY_USER;
 const port = process.env.DOCS_DEPLOY_PORT || '22';
@@ -20,7 +20,8 @@ if (!/^[a-zA-Z0-9][a-zA-Z0-9.-]*$/.test(host ?? '') || !/^[a-z_][a-z0-9_-]*$/.te
 }
 let command = action === 'prepare' ? 'manifest' : action;
 let archive;
-if (action === 'upgrade') {
+if (action === 'upgrade' || action === 'prune') {
+  // Both commands are bound to the manifest of the same packaged release.
   await assertSafePath(resolve(root, 'artifacts/release.json'));
   const release = JSON.parse(await readFile(resolve(root, 'artifacts/release.json'), 'utf8'));
   assertCommit(release.commit);
@@ -31,10 +32,14 @@ if (action === 'upgrade') {
     || !Number.isSafeInteger(release.size) || release.size <= 0 || !Number.isSafeInteger(release.totalBytes) || release.totalBytes <= 0) {
     throw new Error('Invalid packaged release metadata');
   }
-  archive = resolve(root, 'artifacts', release.archive);
-  await assertSafePath(archive);
-  if ((await stat(archive)).size !== release.size || await digestFile(archive) !== release.sha256) throw new Error('Packaged archive digest mismatch');
-  command = `upgrade ${release.commit} ${release.sha256} ${release.size} ${release.totalBytes} ${release.manifestSha256} ${release.baseManifestSha256 ?? 'none'}`;
+  if (action === 'upgrade') {
+    archive = resolve(root, 'artifacts', release.archive);
+    await assertSafePath(archive);
+    if ((await stat(archive)).size !== release.size || await digestFile(archive) !== release.sha256) throw new Error('Packaged archive digest mismatch');
+    command = `upgrade ${release.commit} ${release.sha256} ${release.size} ${release.totalBytes} ${release.manifestSha256} ${release.baseManifestSha256 ?? 'none'}`;
+  } else {
+    command = `prune ${release.manifestSha256}`;
+  }
 }
 const args = ['-T', '-p', port, '-i', resolve(key), '-o', 'IdentitiesOnly=yes', '-o', 'BatchMode=yes',
   '-o', 'StrictHostKeyChecking=yes', '-o', `UserKnownHostsFile=${resolve(knownHosts)}`, '-o', 'ConnectTimeout=15',

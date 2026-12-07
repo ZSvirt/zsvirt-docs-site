@@ -3,18 +3,18 @@ import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { createServer } from 'node:http';
 import { Readable } from 'node:stream';
-import { mkdtemp, mkdir, readFile, readlink, rm, symlink, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { mkdtemp, mkdir, readdir, readFile, readlink, realpath, rm, symlink, writeFile } from 'node:fs/promises';
+import { basename, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import test from 'node:test';
 import { c } from 'tar';
 import { assertRelativePath } from '../scripts/deploy/artifact.mjs';
 import { inspectArchive } from '../scripts/deploy/archive.mjs';
-import { activateRelease, recoverPending, rollbackRelease, switchCurrent } from '../scripts/deploy/transaction.mjs';
+import { activateRelease, pruneReleases, recoverPending, rollbackRelease, switchCurrent } from '../scripts/deploy/transaction.mjs';
 import { originResponse, verifyOrigin } from '../scripts/deploy/verification.mjs';
 
 async function sandbox(t) {
-  const root = await mkdtemp(join(tmpdir(), 'docs-deploy-test-'));
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'docs-deploy-test-')));
   t.after(() => rm(root, { recursive: true, force: true }));
   return root;
 }
@@ -55,10 +55,14 @@ test('archive inspection enforces uncompressed release size', async (t) => {
   await assert.rejects(inspectArchive(archive, { maximumBytes: 1024 }), /exceeds/);
 });
 
+function releasePath(root, hex) {
+  return join(root, 'releases', `${hex.repeat(40)}-${hex.repeat(16)}`);
+}
+
 async function releases(t) {
   const root = await sandbox(t);
-  const previous = join(root, 'releases', 'previous');
-  const next = join(root, 'releases', 'next');
+  const previous = releasePath(root, 'a');
+  const next = releasePath(root, 'b');
   await mkdir(previous, { recursive: true });
   await mkdir(next);
   await mkdir(join(root, 'deployments'));
@@ -93,6 +97,52 @@ test('accepted release records an exact rollback and rejects stale receipts', as
   assert.equal(await readlink(join(root, 'current')), previous);
   await writeFile(join(root, 'deployments', 'current-receipt'), receipt.receiptPath);
   await assert.rejects(rollbackRelease({ root, restart, verify }), /does not match/);
+});
+
+test('pruning removes every older release and leaves the exact rollback usable', async (t) => {
+  const { root, previous, next } = await releases(t);
+  const history = ['c', 'd', 'e'].map((hex) => releasePath(root, hex));
+  for (const path of history) await mkdir(path);
+  const staging = join(root, 'releases', '.candidate-in-progress');
+  await mkdir(staging);
+  const unrelated = releasePath(root, 'f');
+  await symlink(staging, unrelated);
+
+  const manifestSha256 = '1'.repeat(64);
+  const verify = async () => ({ manifestSha256 });
+  const restart = async () => {};
+  await activateRelease({ root, release: next, restart, verify });
+  const result = await pruneReleases({ root, manifestSha256, verify });
+  assert.deepEqual(result.removedReleases.sort(), history.map((path) => basename(path)));
+  assert.deepEqual((await readdir(join(root, 'releases'))).sort(), [previous, next, staging, unrelated].map((path) => basename(path)).sort());
+  assert.deepEqual((await pruneReleases({ root, manifestSha256, verify })).removedReleases, []);
+
+  const rollback = await rollbackRelease({ root, restart, verify });
+  assert.equal(await readlink(join(root, 'current')), previous);
+  assert.equal(rollback.previousRelease, next);
+});
+
+test('pruning preserves history when the upgrade is stale, pending, unhealthy, or missing its rollback', async (t) => {
+  const { root, previous, next } = await releases(t);
+  const historical = releasePath(root, 'c');
+  await mkdir(historical);
+  const sentinel = join(historical, 'docs.html');
+  await writeFile(sentinel, 'retained');
+  const manifestSha256 = '1'.repeat(64);
+  const verify = async () => ({ manifestSha256 });
+  await activateRelease({ root, release: next, restart: async () => {}, verify });
+  const pruning = { root, manifestSha256, verify };
+
+  await assert.rejects(pruneReleases({ ...pruning, manifestSha256: '2'.repeat(64) }), /does not match the current committed upgrade/);
+  const pending = join(root, 'deployments', 'pending.json');
+  await writeFile(pending, '{}');
+  await assert.rejects(pruneReleases(pruning), /Pending deployment/);
+  await rm(pending);
+  await assert.rejects(pruneReleases({ ...pruning, verify: async () => { throw new Error('search failed'); } }), /search failed/);
+  await assert.rejects(pruneReleases({ ...pruning, verify: async () => ({ manifestSha256: '2'.repeat(64) }) }), /Verified manifest/);
+  await rm(previous, { recursive: true });
+  await assert.rejects(pruneReleases(pruning), { code: 'ENOENT' });
+  assert.equal(await readFile(sentinel, 'utf8'), 'retained');
 });
 
 async function interruptActivation(root, release) {

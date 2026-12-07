@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { lstat, open, readFile, readlink, rename, symlink, unlink } from 'node:fs/promises';
+import { lstat, open, readdir, readFile, readlink, rename, rm, statfs, symlink, unlink } from 'node:fs/promises';
 import { basename, dirname, join, resolve } from 'node:path';
+import { assertSafePath } from './artifact.mjs';
 
 async function syncDirectory(path) {
   const handle = await open(path, 'r');
@@ -126,4 +127,42 @@ export async function rollbackRelease({ root, restart, verify }) {
   const receipt = await activeReceipt(root);
   if (!receipt || receipt.currentRelease !== current) throw new Error('Receipt does not match the active release');
   return activateRelease({ root, release: receipt.previousRelease, restart, verify, reason: 'rollback' });
+}
+
+// The receiver holds the deployment lock across acceptance and pruning.
+export async function pruneReleases({ root, manifestSha256, verify }) {
+  const pending = await lstat(join(root, 'deployments', 'pending.json')).catch((error) => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
+  if (pending) throw new Error('Pending deployment requires recovery before pruning releases');
+
+  const current = await currentRelease(root);
+  const receipt = await activeReceipt(root);
+  if (receipt?.action !== 'upgrade' || receipt.currentRelease !== current || receipt.manifestSha256 !== manifestSha256) {
+    throw new Error('Packaged manifest does not match the current committed upgrade');
+  }
+  const previous = receipt.previousRelease;
+  if (previous === current) throw new Error('No distinct rollback release to preserve');
+  await assertSafePath(current, true);
+  await assertSafePath(previous, true);
+
+  const identity = await verify(current);
+  if (identity.manifestSha256 !== manifestSha256) throw new Error('Verified manifest does not match the committed upgrade');
+
+  const releases = join(root, 'releases');
+  const entries = await readdir(releases, { withFileTypes: true });
+  const before = await statfs(releases);
+  const removedReleases = [];
+  for (const entry of entries) {
+    if (!entry.isDirectory() || !/^[a-f0-9]{40}-[a-f0-9]{16}$/.test(entry.name)) continue;
+    const path = join(releases, entry.name);
+    if (path === current || path === previous) continue;
+    await rm(path, { recursive: true });
+    removedReleases.push(entry.name);
+  }
+  if (removedReleases.length) await syncDirectory(releases);
+  const after = await statfs(releases);
+  return { event: 'releases_pruned', ...identity, currentRelease: current, previousRelease: previous, removedReleases,
+    availableBytesBefore: before.bavail * before.bsize, availableBytesAfter: after.bavail * after.bsize };
 }
