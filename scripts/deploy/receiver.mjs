@@ -7,7 +7,7 @@ import { Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { assertCommit, assertSafePath, DIGEST_PATTERN, digestFile, verifyManifest } from './artifact.mjs';
 import { extractArchive } from './archive.mjs';
-import { activateRelease, currentRelease, recoverPending, rollbackRelease } from './transaction.mjs';
+import { activateRelease, currentRelease, pruneReleases, recoverPending, rollbackRelease } from './transaction.mjs';
 import { verifyOrigin, waitForSearch } from './verification.mjs';
 import { materializeTransfer, readBase } from './transfer.mjs';
 
@@ -16,6 +16,9 @@ const configPath = '/etc/zsvirt-docs-deploy.json';
 function parseCommand(command) {
   const fields = (command ?? '').split(' ');
   if (fields.length === 1 && ['manifest', 'check', 'rollback'].includes(fields[0])) return { action: fields[0] };
+  if (fields.length === 2 && fields[0] === 'prune' && DIGEST_PATTERN.test(fields[1])) {
+    return { action: 'prune', manifestSha256: fields[1] };
+  }
   if (fields.length === 7 && fields[0] === 'upgrade') {
     const [, commit, digest, sizeText, bytesText, manifestSha256, baseText] = fields;
     assertCommit(commit);
@@ -28,7 +31,7 @@ function parseCommand(command) {
     }
     return { action: 'upgrade', commit, digest, size, totalBytes, manifestSha256, baseManifestSha256: baseText === 'none' ? null : baseText };
   }
-  throw new Error('Only manifest, check, upgrade COMMIT SHA256 SIZE TOTAL_BYTES MANIFEST_SHA256 BASE_SHA256_OR_none, and rollback are permitted');
+  throw new Error('Only manifest, check, upgrade COMMIT SHA256 SIZE TOTAL_BYTES MANIFEST_SHA256 BASE_SHA256_OR_none, prune MANIFEST_SHA256, and rollback are permitted');
 }
 
 async function readConfig() {
@@ -82,6 +85,10 @@ async function main() {
   }
   const restart = async () => { execFileSync('/usr/bin/sudo', ['-n', '/usr/bin/systemctl', 'restart', config.searchService], { stdio: ['ignore', 'inherit', 'inherit'] }); };
   const verify = async (release) => { await waitForSearch(config, release); return verifyOrigin(config, release); };
+  if (command.action === 'prune') {
+    console.log(JSON.stringify(await pruneReleases({ root: config.root, manifestSha256: command.manifestSha256, verify })));
+    return;
+  }
   await recoverPending({ root: config.root, restart, verify });
   if (command.action === 'check') {
     const release = await currentRelease(config.root);

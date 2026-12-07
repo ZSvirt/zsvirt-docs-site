@@ -101,7 +101,7 @@ jobs:
         with:
           name: documentation-delta
           path: artifacts
-      - name: Deploy and verify the packaged release
+      - name: Deploy, verify, and prune older documentation releases
         if: steps.current.outputs.deploy == 'true'
         env:
           DOCS_DEPLOY_HOST: ${{ secrets.DOCS_DEPLOY_HOST }}
@@ -120,4 +120,4 @@ jobs:
           export DOCS_DEPLOY_KNOWN_HOSTS_FILE="$hosts_file"
           unset DOCS_DEPLOY_KEY DOCS_DEPLOY_KNOWN_HOSTS
           node scripts/deploy.mjs upgrade
-          node scripts/deploy.mjs check
+          node scripts/deploy.mjs prune
