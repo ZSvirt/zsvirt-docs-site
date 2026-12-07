@@ -81,7 +81,7 @@ export async function packageSearch({
     bundle: true,
     platform: 'node',
     format: 'esm',
-    target: 'node22',
+    target: 'node26',
     packages: 'bundle',
     sourcemap: false,
     legalComments: 'eof',

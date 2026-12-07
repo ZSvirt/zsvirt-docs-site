@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "packageManager": "pnpm@10.30.3",
   "engines": {
-    "node": "^22.23.4 || ^24.22.1 || ^26.12.1"
+    "node": "^26.13.1"
   },
   "scripts": {
     "release:package": "node scripts/release.mjs package",
