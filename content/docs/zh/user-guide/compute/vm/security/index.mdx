@@ -2,7 +2,13 @@
 title: "概述"
 ---
 
+本章介绍如何为虚拟机提供以密钥为基础的安全保护，包括内置密钥提供程序的配置、虚拟机与硬盘加密，以及 vTPM 可信启动。
+
+-   **[虚拟机加密](/docs/user-guide/compute/vm/security/vm-encryption)**
+    保护虚拟机写入磁盘的运行状态数据与虚拟硬盘数据，并在热迁移过程中对传输数据加密。
+
 -   **[配置和管理内置密钥提供程序](/docs/user-guide/compute/vm/security/native-key-provider)**
+    ZSvirt 仅支持内置密钥提供程序（Native Key Provider，NKP）：密钥随平台一并保存，无需依赖外部密钥管理服务，即可为虚拟机加密、硬盘加密和 vTPM 提供密钥。
 
 -   **[更新密钥](/docs/user-guide/compute/vm/security/update-keys)**
     出于业务或合规性要求（如定期密钥轮换、怀疑密钥泄漏、满足安全审计标准），支持更新密钥，使用默认密钥提供程序对加密虚拟机重新加密。

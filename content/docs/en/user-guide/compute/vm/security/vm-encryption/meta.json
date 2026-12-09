@@ -1,0 +1,10 @@
+{
+  "title": "VM Encryption",
+  "pages": [
+    "index",
+    "key-workflow",
+    "requirements",
+    "modify-encryption"
+  ],
+  "pagesIndex": "index"
+}

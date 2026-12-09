@@ -2,6 +2,7 @@
   "title": "VM Security",
   "pages": [
     "index",
+    "vm-encryption",
     "native-key-provider",
     "update-keys",
     "vtpm"

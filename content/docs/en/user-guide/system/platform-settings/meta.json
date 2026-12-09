@@ -7,7 +7,9 @@
     "snmp",
     "time",
     "log-server",
-    "email-server"
+    "email-server",
+    "theme",
+    "experience-program"
   ],
   "pagesIndex": "index"
 }

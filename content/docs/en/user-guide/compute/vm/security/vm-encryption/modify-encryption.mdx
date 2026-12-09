@@ -1,0 +1,38 @@
+---
+title: 'Modify VM and Disk Encryption'
+---
+
+Based on your data protection requirements, you can enable or disable VM encryption for an existing virtual machine, and you can also adjust the encryption state of each disk separately.
+
+## Prerequisites
+
+-   The virtual machine is powered off.
+-   The platform is configured with an available default key provider. If you use the built-in key provider, back it up first. For more information, see [Encryption Keys and How They Work](/en/docs/user-guide/compute/vm/security/vm-encryption/key-workflow).
+-   Shared disks and RDM disks do not support disk encryption. Before you modify the encryption configuration, confirm that the target disk is not a shared disk or an RDM disk.
+-   Make sure ZSvirt is installed with a valid Advanced Edition license.
+
+## Procedure
+
+1.  In the navigation pane, select **Inventory** &gt; **VM and Host**.
+
+2.  Select the target virtual machine and click **Modify Configuration**.
+
+3.  In the basic information area of the Modify Configuration dialog, enable or disable **VM Encryption** as needed.
+
+    -   After VM encryption is enabled, the data that memory, GPU, and other components write to disk while the virtual machine is running is encrypted with the keys provided by the default key provider, and disk encryption is also automatically enabled for the existing disks.
+    -   Disabling VM encryption does not automatically disable disk encryption of each disk. You can keep the encrypted disks, or disable disk encryption separately in the following steps.
+
+4.  In the hardware information area, select the target disk, and then enable or disable **Disk Encryption** as needed.
+
+    Disk encryption is used to protect all data stored in the disk. When VM encryption is not enabled, you can also enable encryption for a disk separately.
+
+5.  After you confirm the configuration is correct, click **OK**.
+
+<Callout type="info">
+Converting the encryption state of an existing virtual machine or disk requires processing existing data, so it usually takes longer than enabling encryption directly at creation. The source data retained during the conversion can be viewed on the data cleanup tab of the data storage; after you confirm that the converted virtual machine runs normally, clean up the source data as needed.
+</Callout>
+
+## Related Topics
+
+-   [Encryption Requirements and Limitations](/en/docs/user-guide/compute/vm/security/vm-encryption/requirements)
+-   [Modify a Virtual Machine](/en/docs/user-guide/compute/vm/basic-operations/modify-vm)

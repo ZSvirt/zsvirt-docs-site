@@ -8,6 +8,7 @@ title: "块设备"
 
 -   查看SCSI块设备
 -   查看NVMe块设备
+-   查看块设备性能指标
 
 ## 查看SCSI块设备
 
@@ -34,3 +35,19 @@ title: "块设备"
 3.  点击**硬件设备** > **块设备** > **NVMe块设备**。
 
     在NVMe块设备页签下，查看块设备的供应商、型号、WWN、容量、WWID、以及类型信息。
+
+## 查看块设备性能指标
+
+对于 NVMe 与 FC 类型的块设备，平台会采集其性能数据，您可通过监控图表判断链路状态与存储侧瓶颈。
+
+| 指标 | 说明 |
+| --- | --- |
+| 吞吐量 | 单位时间内块设备读写的字节数 |
+| IOPS | 单位时间内块设备的读写操作次数 |
+| 时延 | 单次读写操作的平均响应时间 |
+
+有关监控图表的类型与刷新频率，请参阅 [资源监控](/docs/user-guide/operations/monitoring)；有关指标定义，请参阅 [监控条目参考](/docs/user-guide/operations/monitoring/metrics-reference)。
+
+<Callout type="info">
+块设备性能数据由主机侧直接采集，不依赖虚拟机内安装 VMTools。
+</Callout>

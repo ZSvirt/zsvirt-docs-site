@@ -22,3 +22,17 @@ You can quickly access a virtual machine through the console to perform various 
     -   **Tools**: Provide a collection of hotkeys, including Ctrl, Alt, Win, Tab, Esc, and Ctrl+Alt+Del.
     -   **Power Management**: Allow you to manage the VM power status. Actions include shut down, reboot, pause, resume, and power off.
     -   **Setting**: Choose whether to enable a read-only mode in the console. When enabled, you cannot enter commands or perform other actions in the console.
+
+## Console Operation Permissions
+Operations in the console are controlled by role permissions. If the current user role is not granted the corresponding permission, the related button is unavailable (grayed out, or a no-permission message is displayed after you click it).
+
+|Operation|Required Permission|Behavior Without the Permission|
+|----|----|----|
+|Local command paste|Console command paste permission|**Local Command Paster** is unavailable, and pasted commands cannot be delivered to the console.|
+|Command tool|Console command tool permission|**Tools** is unavailable, and hotkeys cannot be delivered by using the buttons.|
+|Power management|VM power operation permission|**Power Management** is unavailable, and power operations must be performed on the VM list page.|
+|Read-only mode setting|Console configuration permission|The read-only mode cannot be switched in **Setting**.|
+
+<Callout type="info">
+Even if console paste permission is not granted, a user with VM console access permission can still enter content directly with the keyboard. Console permissions restrict shortcut operations on the platform and cannot replace access control inside the VM operating system.
+</Callout>

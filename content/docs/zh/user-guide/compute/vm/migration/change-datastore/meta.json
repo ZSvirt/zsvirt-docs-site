@@ -3,7 +3,8 @@
   "pages": [
     "index",
     "san-to-san-hot",
-    "san-to-san-cold"
+    "san-to-san-cold",
+    "migrate-data-disk"
   ],
   "pagesIndex": "index"
 }

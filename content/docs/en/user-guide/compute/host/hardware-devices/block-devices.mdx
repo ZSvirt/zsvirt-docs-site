@@ -6,6 +6,7 @@ On the host **Hardware Device** tab, click **LUN** to check the block device on 
 
 -   [View SCSI Devices](#section_z5q_qqp_wzb)
 -   [View NVMe Devices](#section_elp_rqp_wzb)
+-   [View Block Device Performance Metrics](#view-block-device-performance-metrics)
 
 ## View SCSI Devices
 You can view basic information and path information about SCSI block devices scanned on the host.
@@ -30,3 +31,19 @@ You can view NVMe LUNs connected to the host via network protocols. Local NVMe P
 3.  Click **Hardware Device** &gt; **LUN** &gt; **NVMe Devices**.
 
     On the NVMe Devices tab, view the supplier, model, WWN, capacity, WWID, and type information for the block devices.
+
+## View Block Device Performance Metrics
+
+For block devices of the NVMe and FC types, the platform collects performance data. You can use monitoring charts to determine the link status and the storage-side bottlenecks.
+
+|Metric|Description|
+|------|-----------|
+|Throughput|The number of bytes read from and written to the block device per unit of time|
+|IOPS|The number of read and write operations performed on the block device per unit of time|
+|Latency|The average response time of a single read or write operation|
+
+For the monitoring chart types and the refresh frequency, see [Resource Monitoring](/en/docs/user-guide/operations/monitoring). For metric definitions, see [Monitoring Metrics Reference](/en/docs/user-guide/operations/monitoring/metrics-reference).
+
+<Callout type="info">
+Block device performance data is collected on the host side and does not depend on VMTools installed in virtual machines.
+</Callout>

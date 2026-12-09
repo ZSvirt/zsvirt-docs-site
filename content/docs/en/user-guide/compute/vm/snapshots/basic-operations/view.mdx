@@ -10,3 +10,10 @@ The platform provides a unified entry point for users to centrally manage all sn
 
     -   After selecting a specific virtual machine, the details area shows all snapshots under that VM, including snapshot name, capacity, creation time, and available actions.
     -   After selecting a specific snapshot under a VM, the details area displays available actions for that snapshot, basic information, and snapshot details.
+3.  Check the snapshot status in **Basic Information**. The value is **Complete** or **Incomplete**.
+
+4.  In **Snapshot Details**, view the disk snapshots that still exist, as well as the related disks, capacity, and other information.
+
+<Callout type="info">
+Even if the system disk snapshot is missing, this VM snapshot can still be found and the remaining content can be viewed as long as other valid disk snapshots exist. Such snapshots are displayed as **Incomplete**. For available actions and restore limitations, see [Snapshots Usage Recommendations](/en/docs/user-guide/compute/vm/snapshots/usage-recommendations).
+</Callout>

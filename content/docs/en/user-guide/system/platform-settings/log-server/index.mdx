@@ -2,5 +2,20 @@
 title: 'Log Server'
 ---
 
+Log server management delivers management node logs or platform operation logs to an external log system, so that the logs are stored, queried, and analyzed in a centralized manner.
+
 -   **[Add Log Server](/en/docs/user-guide/system/platform-settings/log-server/add)**  
-A log server can be used to collect management node logs, enabling quick issue identification and improving the operational efficiency of the platform.
+Add a log server to deliver management node logs or platform operation logs to an external log system.
+
+## Log Types That Can Be Delivered
+|Log Type|Description|
+|--------|-----------|
+|Management Node Log|Delivers management node runtime logs to the external log system for issue identification and troubleshooting.|
+|Platform Operation Log|Delivers platform operation logs to the external log system for unified querying and analysis. Supports delivery to Syslog, Elasticsearch, Forward, Kafka, or Loki.|
+
+## Tiered Notification
+You can configure a separate log server for each log level. For example, deliver alarm logs and routine operation logs to different log servers or to different Syslog facilities, so that the log system provides tiered notification and level-based management for logs of different levels.
+
+<Callout type="info">
+The log level must be consistent with the level set in the `rsyslog.conf` file of the log server, so that logs of the corresponding level can be received properly.
+</Callout>

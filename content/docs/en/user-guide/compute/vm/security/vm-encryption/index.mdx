@@ -1,0 +1,39 @@
+---
+title: 'VM Encryption'
+---
+
+ZSvirt protects the virtual machine runtime state and disk data through key providers. VM encryption and disk encryption can be configured separately, to meet the needs of protecting the entire virtual machine or protecting a single disk.
+
+-   **VM encryption**: Protects the memory and GPU runtime state data that is written to disk, and protects data in transit during hot migration of the virtual machine.
+-   **Disk encryption**: Protects the data in virtual disks and their snapshots.
+
+Encrypted resources depend on key providers for keys. If the key service is unavailable, the related resources cannot be used normally.
+
+## Protected Objects
+
+|Configuration|Protection scope|
+|-------------|----------------|
+|VM encryption|Protects the data that is formed after the virtual machine runtime state is written to disk. After VM encryption is enabled, hot migration is forcibly performed with encrypted transmission.|
+|Disk encryption|Protects the data in virtual disks. Snapshots created based on encrypted disks also remain encrypted.|
+
+## Configuration Combinations
+
+The encryption states of a virtual machine and its disks can be combined in the following ways:
+
+|Configuration|Description|
+|-------------|-----------|
+|Enable VM encryption|When you create a virtual machine, encryption is enabled for all disks by default. You can disable encryption for an individual disk based on business needs.|
+|Enable only disk encryption|When VM encryption is not enabled for a virtual machine, you can enable encryption for one or more disks separately.|
+|Do not enable encryption|The virtual machine runtime state and disk data are not protected by VM encryption.|
+
+## Workflow
+
+1.  Configure the native key provider and set it as the default. For more information, see [Configure and Manage a Native Key Provider](/en/docs/user-guide/compute/vm/security/native-key-provider).
+2.  Enable encryption when you create a virtual machine, or enable encryption for an existing virtual machine. For more information, see [Modify VM and Disk Encryption](/en/docs/user-guide/compute/vm/security/vm-encryption/modify-encryption).
+3.  Confirm the impact of encryption on snapshots, backups, and migration. For more information, see [Encryption Requirements and Limitations](/en/docs/user-guide/compute/vm/security/vm-encryption/requirements).
+
+## Related Topics
+
+-   [Encryption Keys and How They Work](/en/docs/user-guide/compute/vm/security/vm-encryption/key-workflow)
+-   [Encryption Requirements and Limitations](/en/docs/user-guide/compute/vm/security/vm-encryption/requirements)
+-   [Modify VM and Disk Encryption](/en/docs/user-guide/compute/vm/security/vm-encryption/modify-encryption)

@@ -1,0 +1,33 @@
+---
+title: 'Encryption Keys and How They Work'
+---
+
+ZSvirt uses hierarchical keys to protect encrypted resources. Understanding the key hierarchy and the key availability requirements is a prerequisite for planning an encryption scheme and disaster recovery.
+
+## Key Hierarchy
+
+|Key|Purpose|
+|---|-------|
+|Data encryption key (DEK)|Used to encrypt the virtual machine runtime state or disk data.|
+|Key encryption key (KEK)|Provided by the key provider and used to protect DEKs. The platform does not need to save unprotected DEKs directly.|
+
+## Using and Protecting Key Providers
+
+When you create an encrypted resource or modify the encryption state of a resource, the platform uses the default key provider to supply keys. ZSvirt supports only the native key provider (NKP), so the default key provider is always the NKP. After an encrypted resource is created, it continues to depend on the key provider and the key that protect its DEK.
+
+Keep keys available in the following way:
+
+-   **Native Key Provider (NKP)**: Keys are saved together with the platform. Before you use the built-in key provider to create encrypted resources, back up the key provider first and save the backup file in a secure location. If the platform fails or needs to be rebuilt, you can restore the key service from the backup. For the backup method, see [Back Up the Native Key Provider](/en/docs/user-guide/compute/vm/security/native-key-provider/backup).
+
+<Callout type="warn">
+If the key is lost or the key service is unavailable, the encrypted resources that depend on this key provider are locked and cannot be used.
+</Callout>
+
+## Key Rotation
+
+For business or compliance requirements, you can re-encrypt encrypted virtual machines by using the default key provider. For more information, see [Rekey](/en/docs/user-guide/compute/vm/security/update-keys).
+
+## Related Topics
+
+-   [Configure and Manage a Native Key Provider](/en/docs/user-guide/compute/vm/security/native-key-provider)
+-   [Encryption Requirements and Limitations](/en/docs/user-guide/compute/vm/security/vm-encryption/requirements)

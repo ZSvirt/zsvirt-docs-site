@@ -4,6 +4,8 @@ title: 'Install VMTools on Windows VMs'
 
 During the installation, you will be guided to first attach the VMTools ISO, then enter the VM console to install VMTools following the prompted steps.
 
+Windows VMs support a custom installation. You can select whether to install components such as Cloudbase-Init and ZWatch based on your service requirements, and whether to allow changing the VM password on the platform through QEMU Guest Agent (QGA).
+
 Make sure the virtual machine is in the running state.
 
 1.  On the target VM page, click **Actions** &gt; **VMTools** &gt; **Install VMTools**.
@@ -22,4 +24,32 @@ Make sure the virtual machine is in the running state.
     2.  Install VMTools: Run the VMTools installation program and install VMTools, commonly-used tools, and virtio driver.
     3.  Confirm the installation and reboot the virtual machine: Reboot the virtual machine to make the modification take effect after the installation.
 
+## Custom Installation Components
+In the installation wizard, you can select the following components as needed:
+
+|Component|Required|Description|
+|----|----|----|
+|VirtIO Driver|Required|High-performance paravirtualized drivers for disks and NICs. If the driver is uninstalled, the VM may fail to recognize VirtIO disks and NICs.|
+|QEMU Guest Agent (QGA)|Required|The basic component for communication between the platform and the VM. Time synchronization, changing the VM password on the platform, advanced monitoring, and other features depend on QGA.|
+|Cloudbase-Init|Optional|Provides initialization capabilities for Windows VMs, and is used to complete initialization such as the host name and password when the VM starts for the first time.|
+|ZWatch|Optional|A monitoring component inside the VM, used to collect more fine-grained runtime metrics.|
+
+<Callout type="info">
+The VirtIO Driver and QGA are required components and cannot be cleared. If QGA is not installed, features that depend on QGA, such as time synchronization and changing the VM password on the platform, are unavailable.
+</Callout>
+
+## Allow Changing the VM Password over QGA
+When installing VMTools, you can choose whether to allow changing the login password of the Windows VM on the platform through QGA.
+
+-   If allowed, you can reset the VM password directly on the platform without logging in to the operating system.
+-   If not allowed, the password can be changed only inside the VM operating system, and the password reset operation on the platform does not take effect for the VM.
+
+To adjust this setting, go to **Advanced Settings** &gt; **VMTools** of the VM.
+
+## Update VMTools
 To update your VMTools version, click **Actions** &gt; **VMTools** &gt; **Reinstall VMTools** on the target VM page.
+
+## Related Topics
+-   [Virtual Machine VMTools](/en/docs/user-guide/compute/vm/vmtools)
+-   [Install VMTools on Linux VMs](/en/docs/user-guide/compute/vm/vmtools/install-linux)
+-   [VMTools Compatibility with OS](/en/docs/user-guide/compute/vm/vmtools/os-compatibility)

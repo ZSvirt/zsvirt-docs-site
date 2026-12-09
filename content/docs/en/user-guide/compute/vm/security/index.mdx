@@ -2,7 +2,13 @@
 title: 'VM Security'
 ---
 
+This chapter describes how to provide key-based security protection for virtual machines, including native key provider configuration, VM and disk encryption, and vTPM-based trusted boot.
+
+-   **[VM Encryption](/en/docs/user-guide/compute/vm/security/vm-encryption)**  
+Protects the runtime state data that virtual machines write to disk and the virtual disk data, and encrypts data in transit during hot migration.
+
 -   **[Configure and Manage a Native Key Provider](/en/docs/user-guide/compute/vm/security/native-key-provider)**  
+ZSvirt supports only the native key provider (NKP): keys are saved together with the platform, and no external key management service is required to provide keys for VM encryption, disk encryption, and vTPM.
 
 -   **[Rekey](/en/docs/user-guide/compute/vm/security/update-keys)**  
 For business or compliance requirements (such as regular key rotation, suspected key leakage, or meeting security audit standards), you can update the key and re-encrypt encrypted virtual machines using the default key provider.

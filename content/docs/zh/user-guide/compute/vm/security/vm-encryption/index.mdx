@@ -1,0 +1,39 @@
+---
+title: "虚拟机加密"
+---
+
+ZSvirt 通过密钥提供程序保护虚拟机运行状态和硬盘数据。虚拟机加密与硬盘加密可以分别配置，以满足整机保护或单个硬盘保护的需要。
+
+-   **虚拟机加密**：保护写入磁盘的内存和 GPU 运行状态数据，并在虚拟机热迁移时保护迁移过程中的数据。
+-   **硬盘加密**：保护虚拟硬盘中的数据及其快照。
+
+加密资源依赖密钥提供程序提供密钥；密钥服务不可用时，相关资源将无法正常使用。
+
+## 保护对象
+
+|配置|保护范围|
+|----|----|
+|虚拟机加密|保护虚拟机运行状态写入磁盘后形成的数据。虚拟机启用加密后，热迁移过程将强制使用加密传输。|
+|硬盘加密|保护虚拟硬盘中的数据。基于加密硬盘创建的快照同样保持加密。|
+
+## 配置组合
+
+虚拟机和硬盘的加密状态可以按以下方式组合：
+
+|配置|说明|
+|----|----|
+|启用虚拟机加密|新建虚拟机时，所有硬盘默认启用加密。可以根据业务需要关闭单个硬盘的加密。|
+|仅启用硬盘加密|虚拟机未启用加密时，可以单独为一个或多个硬盘启用加密。|
+|不启用加密|虚拟机运行状态和硬盘数据不受虚拟机加密功能保护。|
+
+## 使用流程
+
+1.  配置内置密钥提供程序并设为默认。有关更多信息，请参阅[内置密钥提供程序](/docs/user-guide/compute/vm/security/native-key-provider)。
+2.  在新建虚拟机时启用加密，或为已有虚拟机开启加密。有关更多信息，请参阅[修改虚拟机与硬盘加密](/docs/user-guide/compute/vm/security/vm-encryption/modify-encryption)。
+3.  确认加密对快照、备份、迁移的影响。有关更多信息，请参阅[加密功能要求与限制](/docs/user-guide/compute/vm/security/vm-encryption/requirements)。
+
+## 相关主题
+
+-   [加密密钥与工作原理](/docs/user-guide/compute/vm/security/vm-encryption/key-workflow)
+-   [加密功能要求与限制](/docs/user-guide/compute/vm/security/vm-encryption/requirements)
+-   [修改虚拟机与硬盘加密](/docs/user-guide/compute/vm/security/vm-encryption/modify-encryption)

@@ -1,0 +1,68 @@
+---
+title: 'Reference of Monitored Items'
+---
+
+The resource monitoring charts in ZSvirt are composed of multiple monitored items. On the chart page, you can open **Monitoring Items**, select the metrics you want to display, and click **Save** to view the combination you need.
+
+-   **CPU Ready Time**: For both hosts and virtual machines, you can select the **Aggregate** value or a specific CPU; the CPUs in a virtual machine are vCPUs.
+-   **CPU Ready Rate**: For a virtual machine, you can select the **Aggregate** value or a specific vCPU; for a host, the aggregate value is displayed.
+-   **I/O Latency**: For a virtual machine, you can select the **Aggregate** value or a specific disk; for a host, you can view read and write latency by disk.
+-   **NIC Packet Discards**: Select a specific NIC to view the number of discarded packets in the receive and transmit directions.
+
+<Callout type="info">
+CPU ready time, CPU ready rate, I/O latency, and NIC packet discards collect data every 60 seconds by default. When you select a relative time range such as 15 minutes or 1 hour, the monitoring chart refreshes automatically.
+</Callout>
+
+## Data Sources
+
+CPU ready time, CPU ready rate, I/O latency, NIC packet discards, and the memory usage and idle memory of basic monitoring are obtained by Libvirt from the host where the virtual machine resides, and **do not depend on VMTools**.
+
+Other virtual machine memory metrics are obtained from inside the virtual machine by the advanced monitoring agent. VMTools must be installed on the virtual machine in advance. For more information, see [VMTools](/en/docs/user-guide/compute/vm/vmtools).
+
+## Host Metrics
+
+### CPU Ready Time
+
+The cumulative time within one sampling period that ready tasks on the host wait for CPU scheduling, in milliseconds. You can view the aggregate value of the host or the value of a single logical CPU.
+
+### CPU Ready Rate
+
+The percentage of CPU scheduling wait time on the host, calculated as: CPU ready time ÷ (sampling duration (milliseconds) × number of online logical CPUs) × 100%. The aggregate value of the host is displayed.
+
+<Callout type="info">
+The CPU ready metric of a host counts the scheduling wait of tasks on the host itself. It is not the sum or the average of the corresponding metrics of the virtual machines on that host.
+</Callout>
+
+### I/O Latency
+
+The average time within a sampling period for the specified disk to complete a single read or write request, in milliseconds. Read latency and write latency are displayed separately.
+
+### NIC Packet Discards
+
+The number of newly discarded packets on physical NICs of the host in the receive and transmit directions within one sampling period. Discards on software interfaces such as software bridges are not included, and this is not a packet discard rate per second.
+
+## Virtual Machine Metrics
+
+### CPU Ready Time
+
+The cumulative wait time within one sampling period during which a vCPU is ready but has not yet obtained CPU scheduling from the host, in milliseconds. You can view the cumulative value of all vCPUs or the value of a single vCPU.
+
+### CPU Ready Rate
+
+The percentage of vCPU scheduling wait time. The aggregate value is calculated as: CPU ready time ÷ (sampling duration (milliseconds) × number of vCPUs) × 100%; the value of a single vCPU is calculated based on the ready time of that vCPU and the sampling duration.
+
+### I/O Latency
+
+The average time within a sampling period for a virtual machine disk to complete a single read or write request, in milliseconds. You can view the value by disk or view the aggregate value; the aggregate value uses the number of read and write requests completed by each disk as weights to calculate the weighted average read latency and write latency separately.
+
+### NIC Packet Discards
+
+The number of newly discarded packets on the host-side virtual interface of virtual machine NICs in the receive and transmit directions within one sampling period.
+
+<Callout type="warning">
+This metric does not represent the complete packet discard situation of the operating system or applications inside the virtual machine, and it is not a packet discard rate per second.
+</Callout>
+
+## Configure Alarms for New Metrics
+
+The metrics above can be included in resource alarm rules to continuously observe scheduling wait, disk response, and network packet discards. For more information, see [New Resource Alarm](/en/docs/user-guide/operations/alarms/alarm-rules/create-resource-alarm).
