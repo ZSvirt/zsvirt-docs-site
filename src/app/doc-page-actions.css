@@ -1,0 +1,149 @@
+.doc-title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 16px;
+}
+
+.docs-index-page > .doc-title-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.docs-index-page > .doc-title-row .doc-page-actions {
+  justify-self: end;
+}
+
+.doc-page-actions {
+  position: relative;
+  align-self: start;
+  justify-self: start;
+  text-align: start;
+  color: var(--color-fd-foreground);
+}
+
+.doc-action-split,
+.doc-site-pdf {
+  display: inline-flex;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 7px;
+  background: var(--color-fd-background);
+}
+
+.doc-action-split > button,
+.doc-site-pdf {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 9px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.doc-action-split > button:first-child { border-radius: 6px 0 0 6px; }
+.doc-action-split > button:last-child {
+  border-inline-start: 1px solid var(--color-fd-border);
+  border-radius: 0 6px 6px 0;
+  padding-inline: 7px;
+}
+
+.doc-site-pdf {
+  flex: none;
+  align-self: center;
+  margin-inline-start: auto;
+  color: var(--color-fd-muted-foreground);
+}
+
+.doc-page-actions svg,
+.doc-site-pdf svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  stroke-width: 1.75;
+}
+
+.doc-action-split > button:hover,
+.doc-page-actions:has(.doc-action-popover:popover-open) .doc-action-split > button:last-child,
+.doc-action-popover > :is(a, button):hover,
+.doc-site-pdf:hover {
+  background: var(--color-fd-accent);
+  color: var(--color-fd-accent-foreground);
+}
+
+.doc-page-actions :is(a, button):focus-visible,
+.doc-site-pdf:focus-visible {
+  outline: 2px solid var(--color-fd-primary);
+  outline-offset: 2px;
+}
+
+.doc-action-popover {
+  position: fixed;
+  inset: var(--doc-actions-top, 80px) max(8px, var(--doc-actions-right, 12px)) auto auto;
+  width: min(252px, calc(100vw - 16px));
+  max-height: min(420px, calc(100dvh - var(--doc-actions-top, 80px) - 8px));
+  overflow: auto;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 9px;
+  background: var(--color-fd-popover);
+  color: var(--color-fd-popover-foreground);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+}
+
+@supports (position-area: block-end span-inline-start) {
+  .doc-action-popover {
+    inset: auto;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block;
+    max-height: min(420px, calc(100dvh - 16px));
+    margin-block: 5px;
+  }
+}
+
+.doc-action-popover > :is(a, button) {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: start;
+}
+
+.doc-action-popover svg { margin-top: 1px; }
+.doc-action-popover small {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-fd-muted-foreground);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.doc-action-divider {
+  border-top: 1px solid var(--color-fd-border);
+  margin-block: 3px;
+}
+
+.doc-action-status:not(:empty) {
+  position: absolute;
+  inset: calc(100% + 3px) 0 auto auto;
+  z-index: 1;
+  padding: 3px 7px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 5px;
+  background: var(--color-fd-popover);
+  color: var(--color-fd-foreground);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .doc-title-row { grid-template-columns: minmax(0, 1fr); }
+  .doc-title-row .doc-page-actions { justify-self: end; }
+}

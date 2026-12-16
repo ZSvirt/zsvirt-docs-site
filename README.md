@@ -28,14 +28,14 @@ Open `http://127.0.0.1:4322`. The development launcher starts Next.js and the se
 pnpm test
 pnpm test:terraform
 pnpm types:check
+pnpm exec playwright install chromium
 pnpm build
 pnpm preview
 ```
 
-`pnpm preview` serves the production export and search together at `http://127.0.0.1:4322`. Keep the preview running while you install Chromium and run the browser checks in a second terminal.
+`pnpm preview` serves the production export and search together at `http://127.0.0.1:4322`. Keep the preview running while you run the browser checks in a second terminal. The build uses Chromium to generate Markdown and PDF downloads under `out/downloads/`. On Linux, install `fonts-noto-cjk` for Chinese PDF text. Use the production preview to test downloads, or run `pnpm exports:build` to regenerate the downloads from an existing export.
 
 ```sh
-pnpm exec playwright install chromium
 pnpm test:site:e2e
 pnpm test:search:e2e
 ```

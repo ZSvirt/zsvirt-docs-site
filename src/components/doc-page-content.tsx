@@ -1,3 +1,5 @@
+import { DocPageActions } from '@/components/doc-page-actions';
+import type { documentExports } from '@/lib/document-links';
 import type { Locale } from '@/lib/i18n';
 import { DocsBody, DocsDescription, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import type { ReactNode } from 'react';
@@ -49,16 +51,20 @@ function DocDownloadCard({ locale }: { locale: Locale }) {
 
 type DocPageContentProps = {
   locale: Locale;
+  exports: ReturnType<typeof documentExports>;
   title: string;
   description?: string;
   showDownloadCard?: boolean;
   children: ReactNode;
 };
 
-export function DocPageContent({ locale, title, description, showDownloadCard = true, children }: DocPageContentProps) {
+export function DocPageContent({ locale, exports, title, description, showDownloadCard = true, children }: DocPageContentProps) {
   return (
     <>
-      <DocsTitle>{title}</DocsTitle>
+      <div className="doc-title-row" data-document-source={exports.sourcePath}>
+        <DocsTitle>{title}</DocsTitle>
+        <DocPageActions key={exports.sourcePath} locale={locale} exports={exports} />
+      </div>
       <DocsDescription>{description}</DocsDescription>
       {showDownloadCard && <DocDownloadCard locale={locale} />}
       <DocsBody>{children}</DocsBody>
