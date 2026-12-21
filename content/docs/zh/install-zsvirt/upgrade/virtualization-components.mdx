@@ -1,0 +1,93 @@
+---
+title: "升级虚拟化组件（可选）"
+---
+
+升级 ZSvirt 平台不会自动更新主机上的 QEMU 和 Libvirt。如需使用新版本的功能或修复，可按集群执行以下操作。
+
+<Callout type="warn">
+QEMU 和 Libvirt 升级后不支持回滚。请在维护窗口内为相关虚拟机安排停机时间。
+</Callout>
+
+## 升级前准备
+
+完成平台升级后，确认管理服务正常，目标主机及相关存储均已连接。生产环境建议先与技术支持确认升级方案。
+
+### 更新本地仓库并备份数据库
+
+在管理节点上以 root 用户执行以下操作。若已配置管理节点 HA，请在两个管理节点上分别操作。
+
+选择与目标 ZSvirt 版本、主机操作系统及架构匹配的 ISO。以下以 H84r 为例，将 `/path/to/ZSvirt.iso` 替换为实际路径。若已用该 ISO 更新仓库，跳过此命令。
+
+~~~bash
+zstack-upgrade -r /path/to/ZSvirt.iso
+~~~
+
+无论是否更新仓库，都要备份数据库。确认备份已保存到 `/var/lib/zstack/mysql-backup/`。
+
+~~~bash
+zstack-ctl dump_mysql --file-name zstack-db-backup-before-component-upgrade
+~~~
+
+### 暂停虚拟机高可用策略
+
+在管理界面进入**业务可靠** > **[高可用策略](/docs/user-guide/compute/vm/high-availability/basic-operations)**，记录虚拟机高可用全局开关的原始状态。若已开启，暂时关闭。
+
+## 按集群升级
+
+在管理节点执行 `zstack-cli`。若已配置管理节点 HA，先运行 `zsha2 status`，再在持有 VIP 的节点上启动 CLI。
+
+将 `ADMIN_PASSWORD` 替换为 admin 账户密码。登录后查询集群，找到目标集群的 UUID，替换下文中的 `CLUSTER_UUID`。
+
+~~~text
+LogInByAccount accountName=admin password=ADMIN_PASSWORD
+QueryCluster
+~~~
+
+### 升级QEMU
+
+~~~text
+UpdateClusterOS updatePackages=qemu-kvm excludePackages=python2-crypto uuid=CLUSTER_UUID
+~~~
+
+用本次返回的任务 UUID 替换 `LONG_JOB_UUID`。仅当 `state` 为 `Succeeded` 时，才可继续下一步。
+
+~~~text
+QueryLongJob uuid=LONG_JOB_UUID
+~~~
+
+### 升级Libvirt 依赖包 glib2
+
+~~~text
+UpdateClusterOS updatePackages=glib2 uuid=CLUSTER_UUID
+~~~
+
+用本次返回的任务 UUID 替换 `LONG_JOB_UUID`。仅当 `state` 为 `Succeeded` 时，才可继续下一步。
+
+~~~text
+QueryLongJob uuid=LONG_JOB_UUID
+~~~
+
+### 升级Libvirt
+
+~~~text
+UpdateClusterOS updatePackages=libvirt excludePackages=python2-crypto uuid=CLUSTER_UUID
+~~~
+
+用本次返回的任务 UUID 替换 `LONG_JOB_UUID`。仅当 `state` 为 `Succeeded` 时，才可继续下一步。
+
+~~~text
+QueryLongJob uuid=LONG_JOB_UUID
+~~~
+
+## 验证升级结果
+
+登录已升级的主机，核对 QEMU 和 Libvirt 的版本。
+
+~~~bash
+qemu-img -V
+rpm -qa | grep libvirt
+~~~
+
+在管理界面将相关虚拟机**关机后再开机**，使其使用新版 QEMU。检查虚拟机状态和业务是否正常。
+
+如有其他目标集群，逐个完成升级和验证。确认所有集群及业务正常后，将虚拟机高可用策略恢复到升级前的状态。

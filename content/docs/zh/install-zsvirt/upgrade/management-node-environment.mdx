@@ -46,12 +46,16 @@ title: "升级管理节点环境"
     ```
     # 支持两种离线升级方式，推荐使用第一种:
     # 第一种方式： 升级本地仓库和管理服务
-    [root@zstack-1 opt]# zstack-upgrade ZSvirt-x86_64-DVD-1.0.0-h84r.iso
+    [root@zstack-1 opt]# zstack-upgrade ZSvirt-x86_64-DVD-<version>-h84r.iso
     
     # 第二种方式： 先升级本地仓库再升级管理服务
-    [root@zstack-1 opt]# zstack-upgrade -r ZSvirt-x86_64-DVD-1.0.0-h84r.iso 
-    [root@zstack-1 opt]# bash ZSvirt-installer-1.0.0.bin -u -P MYSQL_ROOT_PASSWORD
+    [root@zstack-1 opt]# zstack-upgrade -r ZSvirt-x86_64-DVD-<version>-h84r.iso
+    [root@zstack-1 opt]# bash ZSvirt-installer-<version>.bin -u -P MYSQL_ROOT_PASSWORD
     ```
+
+    <Callout type="info">
+    执行命令前，请将 `<version>`（含尖括号）替换为实际下载的 ZSvirt 安装包版本号。文件名以下载的安装包为准。
+    </Callout>
 
     ### Note:
 

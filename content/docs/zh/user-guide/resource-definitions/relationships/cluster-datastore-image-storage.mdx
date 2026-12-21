@@ -16,7 +16,7 @@ title: "集群 | 数据存储 | 镜像存储关系详解"
   </thead>
   <tbody>
     <tr>
-      <td rowSpan="6">集群</td>
+      <td rowSpan="9">集群</td>
       <td>本地存储</td>
       <td>1:n</td>
     </tr>
@@ -29,12 +29,24 @@ title: "集群 | 数据存储 | 镜像存储关系详解"
       <td>1:n</td>
     </tr>
     <tr>
+      <td>Ceph 分布式存储</td>
+      <td>1:1</td>
+    </tr>
+    <tr>
       <td>本地存储 + NFS 存储</td>
       <td>1:(1 个本地存储 + 1 个 NFS 存储)</td>
     </tr>
     <tr>
       <td>本地存储 + SAN 存储</td>
       <td>1:(n 个本地存储 + n 个 SAN 存储)</td>
+    </tr>
+    <tr>
+      <td>Ceph 分布式存储 + 本地存储</td>
+      <td>1:(1 个 Ceph 分布式存储 + 3 个本地存储)</td>
+    </tr>
+    <tr>
+      <td>Ceph 分布式存储 + SAN 存储</td>
+      <td>1:(1 个 Ceph 分布式存储 + n 个 SAN 存储)</td>
     </tr>
     <tr>
       <td>NFS 存储 + SAN 存储</td>
@@ -57,12 +69,16 @@ title: "集群 | 数据存储 | 镜像存储关系详解"
   </thead>
   <tbody>
     <tr>
-      <td rowSpan="3">单机镜像仓库</td>
+      <td rowSpan="4">单机镜像仓库</td>
       <td>本地存储</td>
       <td>是</td>
     </tr>
     <tr>
       <td>NFS 存储</td>
+      <td>是</td>
+    </tr>
+    <tr>
+      <td>Ceph 分布式存储</td>
       <td>是</td>
     </tr>
     <tr>
@@ -70,13 +86,17 @@ title: "集群 | 数据存储 | 镜像存储关系详解"
       <td>是</td>
     </tr>
     <tr>
-      <td rowSpan="3">分布式镜像仓库</td>
+      <td rowSpan="4">分布式镜像仓库</td>
       <td>本地存储</td>
       <td>否</td>
     </tr>
     <tr>
       <td>NFS 存储</td>
       <td>否</td>
+    </tr>
+    <tr>
+      <td>Ceph 分布式存储</td>
+      <td>是</td>
     </tr>
     <tr>
       <td>SAN 存储</td>

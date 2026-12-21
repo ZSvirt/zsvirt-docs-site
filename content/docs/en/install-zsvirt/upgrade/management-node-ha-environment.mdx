@@ -76,8 +76,12 @@ This section uses H84r as an example to introduce a step-by-step guide for upgra
     On the management node where the VIP is located, run the following command to upgrade the virtualization platform:
 
     ```
-    zsha2 upgrade-mn -peerpass password ZSvirt-x86_64-DVD-1.0.0-h84r.iso
+    zsha2 upgrade-mn -peerpass password ZSvirt-x86_64-DVD-<version>-h84r.iso
     ```
+
+    <Callout type="info">
+    Before running the command, replace `<version>`, including the angle brackets, with the version number of the ZSvirt package you downloaded. Use the exact filename of the downloaded package.
+    </Callout>
 
     **Note:** `-peerpass` is optional and can be set to the SSH login password for the peer management node.
 
