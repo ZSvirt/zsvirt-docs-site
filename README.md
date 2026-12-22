@@ -8,7 +8,7 @@ Product information and downloads are on the main website. [zsvirt.io](https://z
 
 ## Requirements and installation
 
-Use Node.js **26.13.1** and pnpm **10.30.3**. The repository pins these versions in [.node-version](.node-version) and [package.json](package.json).
+Use Node.js **26.15.1** and pnpm **10.30.3**. The repository pins these versions in [.node-version](.node-version) and [package.json](package.json).
 
 Python 3 is required for the Terraform authoring tools and `pnpm test:terraform`.
 
