@@ -1,6 +1,6 @@
 import { DocEditLink } from '@/components/doc-edit-link';
 import { DocPageContent } from '@/components/doc-page-content';
-import { documentEditUrl, documentMetadata } from '@/lib/document-links';
+import { documentEditUrl, documentExports, documentMetadata } from '@/lib/document-links';
 import { getMDXComponents } from '@/components/mdx';
 import { DocRedirect } from '@/components/doc-redirect';
 import { LocaleSwitcher } from '@/components/locale-switcher';
@@ -57,6 +57,7 @@ export default async function Page(props: DocsPageProps) {
       >
         <DocPageContent
           locale="zh"
+          exports={documentExports('docs', page)}
           title={page.data.title}
           description={page.data.description}
           showDownloadCard={Boolean(slug?.length)}

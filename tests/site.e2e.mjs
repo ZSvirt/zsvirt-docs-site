@@ -40,6 +40,57 @@ try {
     assert.ok(sourcePath.includes(path.startsWith('/en/') ? '/en/' : '/zh/'));
     if (path.includes('install-zsphere')) assert.ok(sourcePath.endsWith('/install-zsvirt/index.mdx'));
   }
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base.origin });
+  for (const path of ['/docs/install-zsphere', '/en/docs/api-reference/compute/vm/create-vm-instance']) {
+    const locale = path.startsWith('/en/') ? 'en' : 'zh';
+    const url = new URL(path, base);
+    await page.goto(url.href, { waitUntil: 'networkidle' });
+    const actions = page.locator('.doc-page-actions');
+    const trigger = actions.locator('.doc-action-split button').last();
+    const menu = actions.locator('[popover]');
+    await trigger.click();
+    await expect(menu).toBeVisible();
+    await expect(menu.locator('a, button')).toHaveCount(6);
+    const sourcePath = (await page.locator(`a[href^="${editPrefix}"]`).getAttribute('href')).slice(editPrefix.length);
+    await expect(menu.locator('a').last()).toHaveAttribute('href', `https://github.com/ZSvirt/zsvirt-docs-site/blob/main/${sourcePath}`);
+    const [markdownPage] = await Promise.all([
+      page.waitForEvent('popup'),
+      menu.locator('a').first().click(),
+    ]);
+    await expect(markdownPage.locator('body')).toContainText(`# ${await page.locator('h1').first().textContent()}`);
+    const markdown = await markdownPage.locator('body').textContent();
+    await markdownPage.close();
+    await expect(menu).toBeHidden();
+    await actions.locator('.doc-action-split button').first().click();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(markdown);
+
+    await trigger.click();
+    await menu.locator('button').last().click();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(url.href);
+    await trigger.click();
+    const pdfLinks = await menu.locator('a[download]').evaluateAll((links) => links.map((link) => link.href));
+    assert.equal(pdfLinks.length, 2);
+    assert.equal(pdfLinks[1], new URL(`/downloads/zsvirt-docs-${locale}.pdf`, base).href);
+    await expect(page.locator('.doc-site-pdf:visible')).toHaveAttribute('href', `/downloads/zsvirt-docs-${locale}.pdf`);
+    const [download] = await Promise.all([page.waitForEvent('download'), menu.locator('a[download]').first().click()]);
+    assert.match(download.suggestedFilename(), /\.pdf$/);
+    assert.equal(await download.failure(), null);
+    for (const href of pdfLinks) {
+      const pdf = await fetch(href, { headers: { Range: 'bytes=0-4' } });
+      assert.equal(pdf.status, 206);
+      assert.match(pdf.headers.get('content-type'), /^application\/pdf/);
+      assert.equal(await pdf.text(), '%PDF-');
+    }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await trigger.click();
+    const bounds = await menu.boundingBox();
+    assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= 390);
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await page.setViewportSize({ width: 1280, height: 720 });
+  }
   assert.deepEqual(analytics, [], 'Local previews must not send analytics');
 
   // Serve the preview build at the official origin inside the browser.

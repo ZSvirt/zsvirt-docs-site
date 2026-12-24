@@ -7,6 +7,7 @@ import './zsphere-foundation.css';
 import './zsphere-shell.css';
 import './zsphere-content.css';
 import './zsphere-api.css';
+import './doc-page-actions.css';
 
 const googleAnalyticsId = process.env.NODE_ENV === 'production'
   ? process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID

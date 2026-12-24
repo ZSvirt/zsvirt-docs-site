@@ -7,6 +7,7 @@ import { useDocsLayout } from 'fumadocs-ui/layouts/docs';
 import { isLayoutTabActive } from 'fumadocs-ui/layouts/shared';
 import { FullSearchTrigger, SearchTrigger } from 'fumadocs-ui/layouts/shared/slots/search-trigger';
 import { localizedMainSiteUrl } from '@/lib/main-site-url';
+import { SitePdfLink } from '@/components/doc-page-actions';
 import {
   ThemeSwitch as FumadocsThemeSwitch,
   type ThemeSwitchProps,
@@ -104,6 +105,7 @@ export function DocsHeader({ className, ...props }: ComponentProps<'header'>) {
             );
           })}
         </nav>
+        <SitePdfLink locale={isEnglish ? 'en' : 'zh'} />
       </div>
 
       <div className="zsphere-docs-header-secondary zsphere-docs-mobile-row">
@@ -128,6 +130,7 @@ export function DocsHeader({ className, ...props }: ComponentProps<'header'>) {
             </span>
           </SidebarTrigger>
         ) : null}
+        <SitePdfLink locale={isEnglish ? 'en' : 'zh'} />
       </div>
     </header>
   );

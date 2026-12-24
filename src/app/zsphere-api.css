@@ -91,12 +91,12 @@
   padding: 24px 24px 96px;
 }
 
-#nd-page.api-docs-page > :is(h1, p, .prose) {
+#nd-page.api-docs-page > :is(.doc-title-row, p, .prose) {
   width: 100%;
   max-width: none;
 }
 
-#nd-page.api-docs-page > h1 {
+#nd-page.api-docs-page > .doc-title-row h1 {
   margin-top: 4px;
   letter-spacing: -0.03125rem;
 }
@@ -581,7 +581,7 @@
 }
 
 @media (max-width: 1279px) {
-  #nd-page.api-docs-page > :is(h1, p, .prose) {
+  #nd-page.api-docs-page > :is(.doc-title-row, p, .prose) {
     width: 100%;
     max-width: none;
   }
@@ -692,7 +692,7 @@
   color: var(--zsphere-copy);
 }
 
-#nd-page.api-docs-page > h1,
+#nd-page.api-docs-page > .doc-title-row h1,
 #nd-page.api-docs-page .api-page-body :is(h2, h3, h4) {
   color: var(--zsphere-heading);
   font-weight: 600;

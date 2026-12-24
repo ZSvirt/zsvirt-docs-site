@@ -1,6 +1,6 @@
 import { DocEditLink } from '@/components/doc-edit-link';
 import { DocPageContent } from '@/components/doc-page-content';
-import { documentEditUrl, documentMetadata } from '@/lib/document-links';
+import { documentEditUrl, documentExports, documentMetadata } from '@/lib/document-links';
 import { getMDXComponents } from '@/components/mdx';
 import { LocaleSwitcher } from '@/components/locale-switcher';
 import { apiSource } from '@/lib/api-source';
@@ -44,7 +44,7 @@ export default async function Page(props: LocalizedApiDocsPageProps) {
         full
         tableOfContent={{ enabled: false }}
       >
-        <DocPageContent locale={lang} title={page.data.title} description={page.data.description}>
+        <DocPageContent exports={documentExports('api-reference', page)} locale={lang} title={page.data.title} description={page.data.description}>
           <MDX
             components={getMDXComponents({
               a: createRelativeLink(apiSource, page),

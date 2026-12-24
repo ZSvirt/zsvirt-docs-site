@@ -1,5 +1,7 @@
 export const docsOrigin = 'https://docs.zsvirt.io';
-const editBase = 'https://github.com/ZSvirt/zsvirt-docs-site/edit/main/content';
+const githubBase = 'https://github.com/ZSvirt/zsvirt-docs-site';
+
+type DocumentCollection = 'docs' | 'api-reference';
 
 export type DocumentPage = {
   path: string;
@@ -12,13 +14,27 @@ type DocumentSource = {
   getPage: (slugs: string[] | undefined, locale: string) => DocumentPage | undefined;
 };
 
-export function documentEditUrl(collection: 'docs' | 'api-reference', page: Pick<DocumentPage, 'path'>): string {
+function documentSourcePath(collection: DocumentCollection, page: Pick<DocumentPage, 'path'>): string {
   // Fumadocs retains the original collection-relative path, including locale and index.mdx.
   const segments = page.path.split('/');
   if (!['zh', 'en'].includes(segments[0]) || segments.some((part) => !part || part === '.' || part === '..')) {
     throw new Error(`Invalid document source path: ${page.path}`);
   }
-  return `${editBase}/${collection}/${segments.map(encodeURIComponent).join('/')}`;
+  return `${collection}/${segments.map(encodeURIComponent).join('/')}`;
+}
+
+export function documentEditUrl(collection: DocumentCollection, page: Pick<DocumentPage, 'path'>): string {
+  return `${githubBase}/edit/main/content/${documentSourcePath(collection, page)}`;
+}
+
+export function documentExports(collection: DocumentCollection, page: Pick<DocumentPage, 'path'>) {
+  const sourcePath = documentSourcePath(collection, page);
+  return {
+    sourcePath,
+    githubUrl: `${githubBase}/blob/main/content/${sourcePath}`,
+    markdownUrl: `/downloads/markdown/${sourcePath}.txt`,
+    pdfUrl: `/downloads/pdf/${sourcePath}.pdf`,
+  };
 }
 
 export function documentAlternates(source: DocumentSource, page: DocumentPage) {
