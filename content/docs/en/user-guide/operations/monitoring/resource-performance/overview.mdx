@@ -16,5 +16,23 @@ ZSvirt provides two monitoring methods for virtual machines. Generally speaking,
 -   **Basic Monitoring**: Monitoring data is obtained from the host via Libvirt.
 -   **Advanced Monitoring**: Monitoring data is obtained from the virtual machine by an advanced monitoring agent. VMTools must be pre-installed on the virtual machine for this method.
 
+## Available Metrics
+Monitoring charts can display multiple monitoring items in any combination. In addition to the common CPU, memory, disk capacity, and network traffic metrics, the following metrics are available for locating performance bottlenecks:
+
+-   **CPU Ready Time**: The cumulative time that ready tasks on a host or virtual machine have waited to be scheduled to a CPU, reflecting the degree of CPU contention.
+-   **CPU Ready Rate**: The percentage of CPU scheduling wait time in the sampling duration, which facilitates a cross-resource comparison of resources with different specifications.
+-   **I/O Latency**: The average time a disk takes to complete a single read or write request, displayed separately as read latency and write latency.
+-   **NIC Packet Drops**: The number of newly dropped packets in the receive and transmit directions of a host physical NIC or a virtual machine NIC.
+
+The preceding metrics can be viewed either as an aggregate value or at the device level (CPU / disk / NIC). For more information, see [Monitoring Metrics Reference](/en/docs/user-guide/operations/monitoring/metrics-reference).
+
+<Callout type="info">
+CPU Ready Time, CPU Ready Rate, I/O Latency, and NIC Packet Drops are collected every 60 seconds by default. When you select a relative time range such as 15 minutes or 1 hour, the monitoring charts refresh automatically.
+</Callout>
+
 ## Monitoring Data Collection Intervals
 ZSvirt uses real-time monitoring, with resource monitoring charts refreshing data every 10 seconds by default.
+
+<Callout type="info">
+The chart refresh interval differs from the metric collection interval: charts refresh every 10 seconds, while metrics such as CPU Ready Time, CPU Ready Rate, I/O Latency, and NIC Packet Drops are collected every 60 seconds by default. Refreshing charts repeatedly within a short period does not produce data at a finer granularity.
+</Callout>

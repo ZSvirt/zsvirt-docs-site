@@ -1,0 +1,41 @@
+---
+title: 'Migrate Data Disks'
+---
+
+Migrate the data disks of a virtual machine to another data storage. The system disk and the running location of the virtual machine remain unchanged.
+
+## Before You Begin
+
+-   Make sure that the destination data storage and the source data storage are in the same cluster.
+-   SAN data disks can be migrated while the virtual machine is running or after it is shut down. NFS data disks can be migrated only after the virtual machine is shut down.
+-   Encrypted disks can be migrated only to data storages that support encryption. For more information, see [Encryption Requirements and Limitations](/en/docs/user-guide/compute/vm/security/vm-encryption/requirements).
+
+## Procedure
+
+1.  In the navigation pane, choose **Inventory** &gt; **VM and Host**.
+
+2.  Select the target virtual machine, and click **Actions** &gt; **Migration Management** &gt; **Change Data Storage**.
+
+3.  In the risk confirmation dialog box, read the migration risk notice, select **I am aware of the above risks**, and then click **OK**.
+
+4.  In the **Migration Scope** area of the Change Data Storage dialog box, select **Data Disks**.
+
+5.  Select the data disks to migrate and configure the destination storage for each of them.
+
+    |Parameter|Description|
+    |----|----|
+    |**Migrate All**|Select all data disks that currently support migration.|
+    |**Deselect All**|Deselect all data disks.|
+    |**Migrate**|Choose whether to migrate the corresponding data disk.|
+    |**Target Storage**|Specify the destination data storage for the selected data disks. Different data disks can be assigned different destination data storages.|
+    |**Storage Pool**|When the destination data storage is centralized storage such as SAN, specify the destination storage pool for the corresponding data disk.|
+    |**Encrypt Migration Process**|Encrypt the data transmitted during migration. When VM encryption is enabled, the platform enables this option automatically and the option cannot be disabled; when VM encryption is not enabled, you can enable the option as needed, and it is disabled by default. The encryption status of the disk does not affect this option.|
+
+    When there are many data disks, you can search for the target data disk by name.
+
+6.  Review the configuration and click **OK**.
+
+## Related Topics
+
+-   [Hot Migration Across Data Storage of the Same Type](/en/docs/user-guide/compute/vm/migration/change-host-and-datastore/same-type-hot)
+-   [Cold Migration from SAN Storage to SAN Storage](/en/docs/user-guide/compute/vm/migration/change-datastore/san-to-san-cold)

@@ -1,0 +1,9 @@
+{
+  "title": "Theme Appearance",
+  "pages": [
+    "index",
+    "customize",
+    "restore-default"
+  ],
+  "pagesIndex": "index"
+}

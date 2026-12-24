@@ -1,0 +1,93 @@
+---
+title: "Upgrade Virtualization Components (Optional)"
+---
+
+Upgrading ZSvirt does not automatically update QEMU or Libvirt. Follow this procedure for each cluster that needs the new features or fixes.
+
+<Callout type="warn">
+You cannot roll back QEMU or Libvirt after the upgrade. Schedule downtime for the affected VMs during the maintenance window.
+</Callout>
+
+## Before you begin
+
+Complete the platform upgrade. Verify that management services are healthy and the target hosts and associated storage are connected. For production deployments, review the upgrade plan with technical support.
+
+### Update the local repository and back up the database
+
+Run the following steps as root on the management node. If management node HA is configured, perform them on both nodes.
+
+Use an ISO that matches the target ZSvirt release, host OS, and architecture. This example uses H84r. Replace `/path/to/ZSvirt.iso` with the actual path. Skip this command if you have already updated the repository with that ISO.
+
+~~~bash
+zstack-upgrade -r /path/to/ZSvirt.iso
+~~~
+
+Back up the database even if you skipped the repository update. Verify that the backup is in `/var/lib/zstack/mysql-backup/`.
+
+~~~bash
+zstack-ctl dump_mysql --file-name zstack-db-backup-before-component-upgrade
+~~~
+
+### Temporarily disable VM HA
+
+Go to **Business Reliability** > **[HA Policy](/en/docs/user-guide/compute/vm/high-availability/basic-operations)**. Record the current state of the global VM HA switch and turn it off if enabled.
+
+## Upgrade by cluster
+
+Run `zstack-cli` on the management node. For management node HA, use `zsha2 status` to identify the node that holds the VIP and start the CLI on that node.
+
+Replace `ADMIN_PASSWORD` with the admin account password. Sign in and find the target cluster in the results of `QueryCluster`. Substitute its UUID for `CLUSTER_UUID` below.
+
+~~~text
+LogInByAccount accountName=admin password=ADMIN_PASSWORD
+QueryCluster
+~~~
+
+### Upgrade QEMU
+
+~~~text
+UpdateClusterOS updatePackages=qemu-kvm excludePackages=python2-crypto uuid=CLUSTER_UUID
+~~~
+
+Replace `LONG_JOB_UUID` with the job UUID returned by this command. Continue only when `state` is `Succeeded`.
+
+~~~text
+QueryLongJob uuid=LONG_JOB_UUID
+~~~
+
+### Upgrade glib2 (required by Libvirt)
+
+~~~text
+UpdateClusterOS updatePackages=glib2 uuid=CLUSTER_UUID
+~~~
+
+Replace `LONG_JOB_UUID` with the job UUID returned by this command. Continue only when `state` is `Succeeded`.
+
+~~~text
+QueryLongJob uuid=LONG_JOB_UUID
+~~~
+
+### Upgrade Libvirt
+
+~~~text
+UpdateClusterOS updatePackages=libvirt excludePackages=python2-crypto uuid=CLUSTER_UUID
+~~~
+
+Replace `LONG_JOB_UUID` with the job UUID returned by this command. Continue only when `state` is `Succeeded`.
+
+~~~text
+QueryLongJob uuid=LONG_JOB_UUID
+~~~
+
+## Verify the upgrade
+
+Sign in to each upgraded host and check the QEMU and Libvirt versions.
+
+~~~bash
+qemu-img -V
+rpm -qa | grep libvirt
+~~~
+
+In the management UI, **power off the affected VMs and power them back on** to start them with the new QEMU version. Check VM status and application health.
+
+Repeat the upgrade and verification for each remaining cluster. Once all clusters and workloads are healthy, restore the VM HA switch to its original state.

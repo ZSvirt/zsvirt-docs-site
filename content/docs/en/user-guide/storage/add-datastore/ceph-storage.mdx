@@ -1,0 +1,30 @@
+---
+title: "Add Ceph Distributed Storage"
+---
+
+Connect an existing Ceph cluster to ZSvirt to provide data storage for virtual machines.
+
+## Prerequisites
+
+- Deploy a Ceph cluster and obtain the management IP address and SSH credentials for each monitor node.
+- To use specific pools for cached images or data volumes, create them in Ceph first.
+- We recommend a dedicated storage network to reduce contention between storage and application traffic.
+- Each ZSvirt cluster can have at most one Ceph datastore attached. If the cluster already uses other storage types, check the [supported storage combinations](/en/docs/user-guide/resource-definitions/relationships/cluster-datastore-image-storage).
+
+## Procedure
+
+1. In the navigation pane, choose **Inventory** &gt; **Data Storage**.
+2. Select the target data center and choose **Actions** &gt; **Add Data Storage**.
+3. Under **Basic Information**, enter a name and description, set **Type** to **Ceph Distributed Storage**, and verify the data center.
+4. Under **Configurations**, set the following parameters.
+
+   | Parameter | Description |
+   | --- | --- |
+   | Cluster | Select the ZSvirt cluster that will use this datastore. |
+   | Key Authentication | Enabled by default. Match this setting to the authentication setting on the Ceph cluster. A mismatch can cause VM creation to fail. |
+   | Monitor Nodes | Add the Ceph monitors (MONs). Enter the management IP address, SSH port, username, and password for each node. |
+   | Image Cache Pool | Enter the name of the pool for cached images. Leave it blank to create the pool automatically. |
+   | Storage Pool | Enter the name of the pool for data volumes. Leave it blank to create the pool automatically. |
+   | Storage Network | Enter the Ceph storage network in CIDR notation, for example, `192.168.100.0/24`. |
+
+5. Review the configuration and click **OK**.

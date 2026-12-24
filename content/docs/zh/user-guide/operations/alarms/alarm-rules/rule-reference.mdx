@@ -6,7 +6,7 @@ title: "报警规则说明"
 
 ## 资源类报警规则
 
-<table class="doc-feature-table">
+<table className="doc-feature-table">
   <thead>
     <tr>
       <th>参数</th>
@@ -65,7 +65,7 @@ title: "报警规则说明"
 
 ## 事件类报警规则
 
-<table class="doc-feature-table">
+<table className="doc-feature-table">
   <thead>
     <tr>
       <th>参数</th>
@@ -91,3 +91,15 @@ title: "报警规则说明"
     </tr>
   </tbody>
 </table>
+
+## 磁盘异常报警规则
+
+配置主机硬盘的异常报警器时，平台会结合热备盘的接替情况判断是否触发报警，避免同一故障重复通知。
+
+-   **无热备盘接替**：按该硬盘的异常状态触发报警。
+-   **已由热备盘接替**：按接替该硬盘的热备盘状态判断。热备盘接替数据期间，不再对原故障硬盘重复报警。
+
+<Callout type="info">
+- 该规则仅适用于已配置磁盘容错策略、并存在可用热备盘的主机。
+- 热备盘自身出现异常时，仍会按热备盘所属的报警器正常触发报警。
+</Callout>

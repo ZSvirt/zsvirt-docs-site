@@ -2,6 +2,7 @@
   "title": "虚拟机安全篇",
   "pages": [
     "index",
+    "vm-encryption",
     "native-key-provider",
     "update-keys",
     "vtpm"

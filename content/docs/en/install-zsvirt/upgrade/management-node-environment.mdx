@@ -46,12 +46,16 @@ This section uses H84r as an example to introduce a step-by-step guide for upgra
     ```
     # Two offline upgrade methods are supported. The first method is recommended.
     # Method 1: Upgrade the local repository and management services
-    [root@zstack-1 opt]# zstack-upgrade ZSvirt-x86_64-DVD-1.0.0-h84r.iso
+    [root@zstack-1 opt]# zstack-upgrade ZSvirt-x86_64-DVD-<version>-h84r.iso
     
     # Method 2: First upgrade the local repository and then upgrade the management services
-    [root@zstack-1 opt]# zstack-upgrade -r ZSvirt-x86_64-DVD-1.0.0-h84r.iso 
-    [root@zstack-1 opt]# bash ZSvirt-installer-1.0.0.bin -u -P MYSQL_ROOT_PASSWORD
+    [root@zstack-1 opt]# zstack-upgrade -r ZSvirt-x86_64-DVD-<version>-h84r.iso
+    [root@zstack-1 opt]# bash ZSvirt-installer-<version>.bin -u -P MYSQL_ROOT_PASSWORD
     ```
+
+    <Callout type="info">
+    Before running the command, replace `<version>`, including the angle brackets, with the version number of the ZSvirt package you downloaded. Use the exact filename of the downloaded package.
+    </Callout>
 
     ### Note:
 

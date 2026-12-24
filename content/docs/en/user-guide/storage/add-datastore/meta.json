@@ -4,7 +4,8 @@
     "index",
     "local-storage",
     "nfs-storage",
-    "san-storage"
+    "san-storage",
+    "ceph-storage"
   ],
   "pagesIndex": "index"
 }

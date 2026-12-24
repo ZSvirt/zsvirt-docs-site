@@ -15,3 +15,14 @@ Ensure that the migration task status is "Synchronization Stopped", "Synchroniza
     -   Incremental Sync: Only synchronizes data that has changed since the last synchronization.
     -   Full Sync: Synchronizes all data of the virtual machine. For migration tasks that have completed initial synchronization, the system performs a comparison scan before executing a full sync. This process may take a significant amount of time.
 4.  Click **OK**.
+
+## View Synchronization Progress
+After the synchronization starts, you can view the synchronization progress bar in the **Data Sync Progress** column of the corresponding migration task on the **All Tasks** page, so as to track the completion percentage in real time.
+
+<Callout type="info">
+The progress bar reflects the completion percentage of data synchronization. The comparison scan before a full sync takes a long time, and the progress may stay unchanged for an extended period during this stage, which is normal.
+</Callout>
+
+## Related Topics
+-   [Create a Migration Task](/en/docs/user-guide/operations/migration-service/tasks/create-task)
+-   [Perform Cutover](/en/docs/user-guide/operations/migration-service/tasks/cutover)

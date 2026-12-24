@@ -43,7 +43,7 @@ An application for interaction between virtual machines and hosts, without relyi
 Linux OS usually comes with built-in virtio drivers and cloud-init, so the VMTools for Linux does not include these two tools. If your Linux OS lacks them, you can install them manually through other methods.
 </Callout>
 
-</td></tr><tr><td rowSpan="4">
+</td></tr><tr><td rowSpan="5">
 
 Windows
 
@@ -69,10 +69,23 @@ Virtio Driver
 
 </td><td>
 
-A collection of drivers to improve the VM performance.-   SCSI controller driver: Used to improve the VM disk performance in a virtualization environment.
+A collection of drivers to improve the VM performance.
+-   SCSI controller driver: Used to improve the VM disk performance in a virtualization environment.
 -   PCI simple communications controller driver: Used to realize the communications between a Windows virtual machine and the underlying KVM virtualization.
 -   PCI device driver: Used to realize the balloon memory scaling.
 -   Ethernet adapter driver: Used to improve the network performance of a Windows virtual machine in a virtualization environment.
+
+</td></tr><tr><td>
+
+QXL Display Driver
+
+</td><td>
+
+Used for Windows virtual machines that boot in UEFI mode. After the driver is installed, a better display effect is obtained in the VM console.
+
+<Callout type="info">
+The QXL Display Driver applies to Windows virtual machines that boot in UEFI mode; virtual machines that boot in BIOS mode do not need this driver.
+</Callout>
 
 </td></tr><tr><td>
 

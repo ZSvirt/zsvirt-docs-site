@@ -32,6 +32,13 @@ If you wish to use the local hard disk directory of a host to create storage res
             Configuring a free disk will format the selected disk, completely clearing all partitions, file systems, and data on the disk.
             </Callout>
 
+            <Callout type="info">
+            The **Host Disk** list automatically filters out unavailable disks and only displays idle disks that can be safely formatted. Disks that are in use or that belong to a multipath environment do not appear in the list, including:
+            -   Disks that have been added to a multipath
+            -   Member disks of a multipath disk
+            -   Disks that already have a partition or file system and are mounted
+            </Callout>
+
     -   **Mount Path**: The mount path for the local storage on the host's disks
 
         <Callout type="info">

@@ -44,6 +44,13 @@ Ensure that you have sufficient license capacity for the migration service.
                 </Callout>
             -   **Destination IP Address**: Specify the destination IP address for the virtual machine.
         -   **Temporary Network Port Group**: When you select **Clone Network Configuration**, you must configure a temporary network port group. A DHCP-enabled port group is recommended. By default, the target network port group is used. If the target port group does not have DHCP enabled, you must manually assign a temporary IP address.
+
+            -   **Temporary IP Address**: Manually specify the temporary IP address that the virtual machine uses during data synchronization.
+            -   **Gateway**: Configure a gateway for the manually specified temporary IP address to ensure that the temporary IP address can communicate properly during data synchronization.
+
+                <Callout type="info">
+                When the temporary network port group is a DHCP port group, the temporary IP address and the gateway are automatically allocated by the DHCP service and do not need to be entered manually.
+                </Callout>
         -   **Security Group**: Select a security group.
     2.  Complete the cutover configuration by referring to the following example:
 

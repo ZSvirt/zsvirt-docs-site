@@ -76,8 +76,12 @@ title: "升级管理节点 HA 环境"
     在 VIP 所在管理节点执行以下命令，升级虚拟化平台：
 
     ```
-    zsha2 upgrade-mn -peerpass password ZSvirt-x86_64-DVD-1.0.0-h84r.iso
+    zsha2 upgrade-mn -peerpass password ZSvirt-x86_64-DVD-<version>-h84r.iso
     ```
+
+    <Callout type="info">
+    执行命令前，请将 `<version>`（含尖括号）替换为实际下载的 ZSvirt 安装包版本号。文件名以下载的安装包为准。
+    </Callout>
 
     **Note:** `-peerpass`为可选参数，可设置 Peer 管理节点 SSH 登录密码。
 

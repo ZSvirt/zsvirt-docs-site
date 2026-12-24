@@ -1,0 +1,169 @@
+---
+title: "ZSvirt 1.2.0 Release Notes"
+---
+
+## Copyright and Usage
+
+### Scope
+
+These release notes describe the new features, improvements, resolved issues, and security updates in ZSvirt 1.2.0 for platform administrators and operations teams.
+
+### Copyright and Trademarks
+
+All product names, trademarks, and registered trademarks mentioned in this document are the property of their respective owners.
+
+## Highlights
+
+### More Flexible Installation and Deployment
+
+- The installation ISO is now 3.8 GB, down from over 5 GB.
+- ZSvirt provides an open-source Ceph installer RPM and resource packages for Ceph 16.2.15, Ceph 19.2.7, and Ceph 21.2.0.
+
+### Enhanced Data Protection
+
+- Encrypt virtual disks, snapshots, and backups at rest, as well as memory and disk data in transit during live migration.
+- ZSvirt now integrates with Veeam and Commvault for virtual machine (VM) backup and recovery.
+
+### More Flexible VM and Storage Management
+
+- Register VMs from cloned storage or migrate individual data disks.
+- Check the environment before migration and uninstall the migration service from the management interface.
+- VMTools now includes the QXL driver for improved graphics on UEFI-based VMs.
+
+### More Reliable Image and Installation Package Uploads
+
+- Uploads use adaptive chunk sizes, retry automatically, and resume from the last saved point after an interruption.
+- Track progress, speed, and time remaining. Pause, resume, or cancel uploads at any time.
+
+### Expanded Monitoring and Logging
+
+- Monitor CPU ready time and percentage, I/O latency, and incoming and outgoing packet drops. Set alerts for these metrics.
+- View throughput, IOPS, and latency for NVMe and Fibre Channel (FC) block devices.
+- The log server now supports five options for forwarding platform operation logs: Syslog, Elasticsearch, Forward, Kafka, and Loki.
+
+### A More Personalized Interface
+
+- Choose Light, Dark, or System default as your theme.
+- Upload language packs to use ZSvirt in your preferred language.
+
+## New Features
+
+### Host and VM Performance Monitoring
+
+- CPU ready time measures how long tasks are ready to run but waiting for CPU scheduling. CPU ready percentage expresses this wait as a percentage of the sampling interval, helping you identify CPU contention.
+- I/O latency shows average read and write request times separately, helping you identify slow storage responses.
+- Separate counts of dropped packets for incoming and outgoing traffic help you pinpoint network issues.
+
+Depending on the resource type, you can view aggregate or per-device metrics and configure alerts for supported metrics.
+
+### Windows VMTools Installation and Password Permissions
+
+Windows VMTools requires the VirtIO drivers. You can choose whether to install Cloudbase-Init and the ZWatch monitoring agent. You can also allow or prevent the platform from using the QEMU Guest Agent (QGA) to change passwords while the VM is running.
+
+### Register VMs from Cloned Storage
+
+Attach an independent storage clone to the original platform to register VMs using the configuration files and disk data on the clone. Check the consistency of the cloned data before attaching it. When adding the datastore, select Register and verify the metadata settings.
+
+### View and Manage Incomplete VM Snapshots
+
+ZSvirt marks a VM snapshot as Incomplete if some disk snapshots are missing but others remain. You can still find the VM snapshot and view its remaining disk snapshots.
+
+- Incomplete snapshots do not support full VM recovery.
+- If the snapshot excludes VM memory, use Custom Recovery to select which available disks to restore.
+
+> Deleting an incomplete VM snapshot also deletes its remaining disk snapshots. Before deleting it, check whether you need to keep any of the data.
+
+### New Integration with Veeam and Commvault
+
+ZSvirt 1.2.0 introduces support for Veeam and Commvault through the API Proxy toolkit. Select ZSvirt VMs in your backup software to create and run backup jobs. To restore a VM to ZSvirt, select the desired recovery point.
+
+Before deployment, check compatibility between API Proxy, your backup software, and your storage. Perform a test restore to verify that the VM starts and its application data is readable.
+
+## Improvements
+
+### Smaller Installation ISO
+
+The installation ISO is now 3.8 GB, down from over 5 GB.
+
+### Theme Modes
+
+Click your avatar in the upper-right corner. Under Theme mode, select Light, Dark, or System default. System default matches the interface to your operating system’s light or dark mode.
+
+### Language Pack Uploads
+
+Sign in as a system administrator. Go to System Management > Platform Management > Custom Language Packs and click Upload Language Pack. Select a language or enter a custom language key. Click Upload File, select the JSON translation file, then click Publish.
+
+### Available Disk Selection
+
+When you add local storage, ZSvirt filters out multipath devices already in use and their member disks to reduce the risk of selecting or formatting the wrong disk.
+
+## Resolved Issues
+
+### VMs and VMTools
+
+- Corrected memory accounting on the destination host during live migration. Inaccurate estimates could place multiple large-memory VMs on the same host and exhaust its memory.
+- Fixed two Dynamic Resource Scheduling (DRS) issues. DRS could schedule migrations for VMs with non-migratable PCI or GPU passthrough devices and incorrectly release device bindings on the source host if migration failed.
+- Deleting a VM now clears its configuration and GPU and PCI device allocation records.
+- VMs started immediately after creation now apply the configured QXL display count and boot order on first boot.
+- Fixed excessive VM CPU usage when Windows VMTools collected NVIDIA GPU metrics.
+- Windows VMs now apply the specified hostname when created with initialization settings such as User Data or an initial password. The update does not reset hostnames on VMs that have already completed initialization.
+- ZSvirt no longer reports ZWatch as running on a Windows VM when the agent is missing or stopped.
+- The selected placement now displays correctly when converting a template to a VM.
+
+### Hosts and High Availability
+
+- Corrected inaccurate high availability (HA) checks on SAN storage under certain network and lock service failure conditions.
+- Fixed a timeout that could occur when reconnecting a host running many VMs if the reconnection process restarted libvirtd.
+- Fixed an issue where blocked version queries or lock checks could prevent the host agent from starting or restarting.
+- Fixed long delays during hardware data collection or monitoring startup when IPMI commands failed. ZSvirt now reports host identification failures promptly.
+- Changes to the cluster migration network now take effect without reconnecting hosts.
+- Reconnecting a host now picks up management network netmask changes made in the host OS. ZSvirt previously displayed and used the old netmask.
+- CPU core counts now appear in the cluster host list and exported files.
+- CPU usage statistics in exported files now match the cluster host list.
+
+### Storage and Snapshots
+
+- Corrected available capacity calculations after merging and deleting snapshots on SAN storage.
+- The details overview no longer displays an error after you delete the current VM snapshot.
+- Automatic refreshes of the snapshot list no longer close an open actions menu.
+- Standard users can now view details of snapshots that administrators create for their VMs.
+- The VM details page now displays correctly when a standard user views a snapshot that includes data disks owned by another account.
+- Permanently deleting registered VMs and data volumes on local or NFS storage now removes the associated disk files.
+
+### Platform Operations
+
+- Fixed an upgrade issue where the old management node operations service continued to occupy its port, causing the new service to restart repeatedly.
+- Fixed a startup failure caused by concurrent start requests creating multiple management service processes.
+- Fixed a potential file descriptor leak in the management service.
+- Temporary StorCLI query failures during RAID physical disk data collection no longer trigger false disk insertion or removal alerts.
+- Two-factor authentication QR codes displayed or downloaded from the user details page are now valid.
+- Instructions in the two-factor authentication dialog no longer overlap the security code field.
+- The interface no longer reports a failure after successfully sharing resources with a user group.
+- The operation log page now displays correctly when some log entries have missing fields.
+- Fixed a display issue on the configuration page when editing platform SNMP settings.
+- Invalid host uptime data no longer causes an error when opening a cluster’s host list.
+- Resource type names in the data center topology now appear in English when you switch to the English interface.
+- Fixed an issue where a network check could delete the bonded management interface bond0 if the management node ran out of memory, interrupting management network connectivity.
+
+## Security Updates
+
+### Helix 8.4 Kernel (x86_64)
+
+Updated Linux kernel packages in the Helix 8.4 repository address CVE-2026-64561 and CVE-2026-74684.
+
+### Windows VMTools Runtime
+
+Windows VMTools now includes Microsoft Visual C++ x64 runtime version 14.44.35211.0 to address CVE-2024-43590.
+
+### Helix 8.4r Kernel (x86_64)
+
+Updated Linux kernel packages for Helix 8.4r address a kernel privilege escalation vulnerability.
+
+### Applying the Updates
+
+- After updating the kernel packages on Helix 8.4 and Helix 8.4r hosts, restart the hosts during a maintenance window. Verify that each host is running the updated kernel.
+- On existing Windows VMs, update the Microsoft Visual C++ x64 runtime separately. Verify the installed runtime version on each VM after the update.
+
+### Product Resources
+
+Visit the [ZSvirt website](https://www.zsvirt.io/) to download the latest installation package. See the [ZSvirt documentation](/en/docs) for installation and configuration instructions.

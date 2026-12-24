@@ -2,11 +2,12 @@
 title: 'Add Log Server'
 ---
 
-A log server can be used to collect management node logs, enabling quick issue identification and improving the operational efficiency of the platform.
+Add a log server to deliver management node logs or platform operation logs to an external log system, so that the logs are stored, queried, and analyzed in a centralized manner.
 
 -   You must have admin permissions to configure the log server.
 -   Make sure the communication between the management node and the log server is properly established.
--   Make sure the log server has `syslog server` installed.
+-   To deliver management node logs, make sure the log server has `syslog server` installed.
+-   To deliver platform operation logs, make sure the target log system (Syslog, Elasticsearch, Forward, Kafka, or Loki) is ready and accessible.
 
 1.  In the navigation pane, choose **System Management** &gt; **Log Server**.
 
@@ -16,14 +17,39 @@ A log server can be used to collect management node logs, enabling quick issue i
 
     -   **Name**: Set the name of the log server.
     -   **Description**: Optionally fill in a description for the log server.
+    -   **Log Type**: Select the type of logs to be delivered. Supported values: **Management Node Log** and **Platform Operation Log**.
     -   **IP Address**: Enter the IP address of the log server.
     -   **UDP Port**: Enter the port number that provides service for the UDP protocol.
-    -   **Log Identifier**: Select the log device category to match the log server, supporting LOCAL0~LOCAL7.
+    -   **Log Level**: Select the log device category to match the log server, supporting LOCAL0~LOCAL7.
 
         <Callout type="info">
         The level must be consistent with the setting in the log server's `rsyslog.conf` file to properly receive log information.
         </Callout>
 
-4.  (Optional) Click **Test Connection** to check the IP address connectivity.
+4.  If **Log Type** is set to **Platform Operation Log**, configure the delivery target:
 
-5.  Review the configuration and click **OK**.
+    -   **Delivery Type**: Select Syslog, Elasticsearch, Forward, Kafka, or Loki.
+    -   **Index**: When the delivery type is Elasticsearch, enter the index used to store platform operation logs.
+    -   **Topic**: When the delivery type is Kafka, enter the Kafka topic that receives platform operation logs.
+
+5.  (Optional) Click **Test Connection** to check the IP address connectivity.
+
+6.  Review the configuration and click **OK**.
+
+## Tiered Notification Configuration
+To implement tiered notification in the log system, configure multiple log servers for the same platform and set a different **Log Level** for each of them. For example:
+
+|Purpose|Log Level|Log Server|
+|-------|---------|----------|
+|Centralized notification of alarm logs|LOCAL0|Alarm log server|
+|Archiving of routine operation logs|LOCAL1|Log archive server|
+
+<Callout type="info">
+Each log server configuration matches only one log device category. If you need to deliver logs of multiple levels, add a separate log server configuration for each level.
+</Callout>
+
+## Verify Log Delivery
+After the configuration is complete, verify on the log server side that logs are received:
+
+-   To deliver management node logs, check whether management node logs appear under the corresponding facility (LOCAL0~LOCAL7) on the log server.
+-   To deliver platform operation logs, check whether platform operation log records appear in the target log system (the index, the topic, or the listening port).

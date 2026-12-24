@@ -3,7 +3,9 @@
   "pages": [
     "index",
     "management-node-environment",
-    "management-node-ha-environment"
+    "management-node-ha-environment",
+    "virtualization-components",
+    "kernel"
   ],
   "pagesIndex": "index"
 }

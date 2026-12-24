@@ -12,7 +12,7 @@ If you want to reuse the configuration of a virtual machine, you can clone the v
 
 -   To ensure data integrity, it is recommended to pause or power off high I/O virtual machines before the cloning.
 -   Detach all shared disks from the source virtual machine. Cloning of virtual machines with shared disks is currently unsupported.
--   To avoid login errors, do not set a static IP address on the source virtual machine.
+-   When cloning a Windows virtual machine, the static IPv4 address configuration of the source virtual machine is carried over to the cloned virtual machines. This is not supported for Linux virtual machines, so do not set a static IP address on the source Linux virtual machine to avoid login errors.
 -   The cluster where the virtual machine resides has sufficient compute, storage, and network resources.
 
 1.  On the target VM page, click **Actions** &gt; **Clone** &gt; **Clone Virtual Machine**.
@@ -41,6 +41,15 @@ If you want to reuse the configuration of a virtual machine, you can clone the v
         1.  You can only specify data storage when using full clone.
         2.  If Disk 1 of the source VM uses local storage while the other disks use different types of data storage, the clone operation will fail if local storage is unavailable.
         3.  When specifying SAN storage as the data storage, you can set separate provisioning methods for Disk 1 and other disks.
+    -   **NIC Configuration**: Configure the NIC parameters of the cloned virtual machines, including the host name, port group, and specified IP address.
+
+        -   **Host Name**: Set the host name of the cloned virtual machine. When cloning multiple VMs, specify a host name for each VM or follow the name suffix rule to distinguish the virtual machines.
+        -   **Port Group**: Specify a port group for the NIC of the cloned virtual machine. By default, it is the same as that of the source virtual machine.
+        -   **Specify IP Address**: Specify an IPv4 address for the NIC of the cloned virtual machine. By default, the system automatically assigns an IP address. If the selected distributed port group does not have the DHCP service enabled, you can specify an IPv4 address through VMTools, and the address takes effect automatically after issuance.
+
+        <Callout type="info">
+        When cloning multiple VMs, if you do not change the host name and IP address, the cloned virtual machines use the same host name as the source virtual machine. Configure each cloned virtual machine as needed to avoid host name or IP address conflicts.
+        </Callout>
     -   **VM Scheduling Group**: Add cloned VMs to a virtual machine scheduling group. The virtual machine will be scheduled based on the scheduling policy associated with group. A virtual machine can join only one VM scheduling group. For more information, see [VM Scheduling Policy](/en/docs/user-guide/compute/vm/scheduling).
     -   **Power Status**: Select whether to automatically power on virtual machines after the cloning.
 

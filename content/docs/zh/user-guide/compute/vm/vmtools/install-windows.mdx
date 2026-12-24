@@ -4,6 +4,8 @@ title: "Windows 虚拟机安装 VMTools"
 
 安装过程将先加载 VMTools ISO，而后进入虚拟机控制台根据提示步骤安装 VMTools。
 
+Windows 虚拟机支持自定义安装，可基于业务需要选择是否安装 Cloudbase-Init、ZWatch 等组件，以及是否允许通过 QEMU Guest Agent（QGA）在平台侧修改虚拟机密码。
+
 确保虚拟机处于运行中状态。
 
 1.  在目标虚拟机页面，点击**更多操作** > **VMTools** > **安装VMTools**。
@@ -23,4 +25,36 @@ title: "Windows 虚拟机安装 VMTools"
     2.  安装 VMTools：运行 VMTools 安装程序，依次安装 VMTools、常用工具和 VirtIO 驱动。
     3.  完成安装并重启虚拟机：安装完成后，重启虚拟机使配置生效。
 
+## 自定义安装组件
+
+安装向导中可按需选择以下组件：
+
+|组件|是否必装|说明|
+|----|----|----|
+|VirtIO 驱动|必装|提供磁盘与网卡的高性能半虚拟化驱动，卸载后虚拟机可能无法识别 VirtIO 类型硬盘和网卡。|
+|QEMU Guest Agent（QGA）|必装|平台与虚拟机之间通信的基础组件。时间同步、通过平台修改密码、高级监控等功能均依赖 QGA。|
+|Cloudbase-Init|可选|为 Windows 虚拟机提供初始化配置能力，用于在虚拟机首次启动时完成主机名、密码等初始化。|
+|ZWatch|可选|虚拟机内部监控组件，用于采集更细粒度的运行指标。|
+
+<Callout type="info">
+VirtIO 驱动与 QGA 为必装组件，无法取消勾选。取消安装 QGA 将导致时间同步、平台侧修改密码等依赖 QGA 的功能不可用。
+</Callout>
+
+## 允许平台通过 QGA 修改密码
+
+安装 VMTools 时可选择是否允许平台通过 QGA 修改该 Windows 虚拟机的登录密码。
+
+-   允许后，可在平台侧直接为虚拟机重置密码，无需登录操作系统。
+-   不允许时，密码只能在虚拟机操作系统内修改；平台侧的重置密码操作对该虚拟机不生效。
+
+如需调整该设置，可在虚拟机的**高级设置** > **VMTools**中修改。
+
+## 更新 VMTools
+
 如需更新 VMTools 版本，可在目标虚拟机页面，点击**更多操作** > **VMTools** > **重装VMTools**。
+
+## 相关主题
+
+-   [VMTools 概述](/docs/user-guide/compute/vm/vmtools)
+-   [高级监控 Agent](/docs/user-guide/compute/vm/vmtools/advanced-monitoring-agent)
+-   [Linux 虚拟机安装 VMTools](/docs/user-guide/compute/vm/vmtools/install-linux)

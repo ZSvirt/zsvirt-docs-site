@@ -1,0 +1,46 @@
+---
+title: 'Encryption Requirements and Limitations'
+---
+
+Before you enable encryption, confirm that the environment meets the following requirements, and understand how encryption works with features such as cloning, snapshots, backups, and migration.
+
+## Usage Requirements
+
+|Item|Requirement|
+|----|-----------|
+|License|Make sure the platform is installed with a valid Advanced Edition license.|
+|Key provider|An available default native key provider (NKP) must be configured on the platform.|
+
+## Configuration and Storage Limitations
+
+|Item|Limitation|
+|----|----------|
+|Modifying the encryption configuration|Before you enable or disable VM encryption or disk encryption for an existing virtual machine, power off the virtual machine. When you enable VM encryption, disk encryption is automatically enabled for the existing disks; when you disable VM encryption, disk encryption of each disk is not automatically disabled, and you can adjust it separately as needed. Converting the encryption state of existing data usually takes longer than enabling encryption directly when you create a virtual machine.|
+|Shared disks|Disk encryption and shared disks are mutually exclusive. Encryption cannot be enabled for a shared disk, and an encrypted disk cannot be set as a shared disk.|
+|New disks and disk images|When you create a disk or add a disk from a disk image, disk encryption follows the VM encryption state by default, and you can adjust it as needed.|
+|Existing disks|When you select an existing disk to attach to a virtual machine, the disk inherits its original encryption state, and the state cannot be modified during attachment. The VM encryption state does not change the encryption state of existing disks.|
+|RDM disks|RDM disks do not support disk encryption, and they are not encrypted along with VM encryption.|
+|Data storage|Encrypted disks can be created on or migrated to only data storages that support disk encryption.|
+|Data cleanup|After you modify the encryption state of an existing virtual machine or disk, the original data from before the conversion is retained on the data cleanup subpage of the data storage. After you confirm that the converted data is usable, clean up the original data promptly.|
+
+## Compatibility with Other Features
+
+|Operation|Scenario|Requirements and limitations|
+|---------|--------|---------------------------|
+|Clone|Clone a virtual machine|If VM encryption is enabled for the source virtual machine, the cloned virtual machine keeps VM encryption. Encrypted disks in the source virtual machine remain encrypted; unencrypted disks remain unencrypted by default, and you can enable disk encryption as needed. After you enable VM encryption for the cloned virtual machine, disk encryption is enabled by default for unencrypted disks.|
+|Snapshot|Create a snapshot|Snapshots inherit the encryption state of each disk. The snapshot data created for an encrypted disk remains encrypted; snapshots do not record the encryption state of the virtual machine runtime state data.|
+|Snapshot|Create a virtual machine from a snapshot|The VM encryption option follows the current VM encryption state of the source virtual machine; each disk inherits the encryption state of the corresponding snapshot disk. Encrypted disks in the snapshot remain encrypted and disk encryption cannot be disabled, while encryption can be enabled for unencrypted disks as needed.|
+|Backup|Create a backup|When you perform a full backup or an incremental backup on an encrypted virtual machine or disk, the corresponding backup data remains encrypted. When you create an encrypted backup, the default key provider must be available.|
+|Backup|Synchronize backup data|If the virtual machine or its disks are encrypted, the backup data cannot be synchronized to a remote backup storage.|
+|Migration|VM encryption is enabled; perform hot migration|The platform forcibly enables encryption for the migration process and does not allow it to be disabled, regardless of the disk encryption state.|
+|Migration|VM encryption is not enabled; perform hot migration|Encryption for the migration process is disabled by default and can be enabled as needed. Enabling disk encryption alone does not forcibly enable encryption for the migration process.|
+|Migration|Perform a cold migration that needs to transfer disk data|When the operation interface provides the encryption for migration process option, the platform enables it automatically and does not allow it to be disabled if VM encryption is enabled; if VM encryption is not enabled, the option is disabled by default and can be enabled as needed.|
+|Migration|Perform a cold migration that does not transfer the virtual machine runtime state or disk data|No encryption for the migration process needs to be configured. For example, when a virtual machine uses shared storage and is powered off, changing only the host does not transfer disk data.|
+|Migration|Change the data storage of an encrypted disk|An encrypted disk can be migrated to only data storages that support encryption.|
+|Migration|After the migration is complete|The virtual machine and each disk retain their encryption states from before the migration.|
+
+## Related Topics
+
+-   [VM Encryption](/en/docs/user-guide/compute/vm/security/vm-encryption)
+-   [Hot Migration](/en/docs/user-guide/compute/vm/migration/change-host/hot-migration)
+-   [Create a Snapshot](/en/docs/user-guide/compute/vm/snapshots/basic-operations/create)

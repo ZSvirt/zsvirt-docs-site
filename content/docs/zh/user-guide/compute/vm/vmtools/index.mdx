@@ -8,7 +8,7 @@ title: "概述"
 
 VMTools 主要包含以下工具和驱动，不同操作系统包含的工具和驱动不同。
 
-<table class="doc-feature-table">
+<table className="doc-feature-table">
   <thead>
     <tr>
       <th>操作系统</th>
@@ -32,7 +32,7 @@ VMTools 主要包含以下工具和驱动，不同操作系统包含的工具和
       </td>
     </tr>
     <tr>
-      <td rowSpan="4">Windows</td>
+      <td rowSpan="5">Windows</td>
       <td>高级监控 agent</td>
       <td>安装在虚拟机内部的代理，用于获取虚拟机高级监控数据，包括 CPU、内存、硬盘容量。</td>
     </tr>
@@ -50,6 +50,15 @@ VMTools 主要包含以下工具和驱动，不同操作系统包含的工具和
           <li>PCI 设备驱动：用于实现虚拟机气球内存伸缩功能。</li>
           <li>以太网控制器驱动：用于提高虚拟化环境中虚拟机的网络性能。</li>
         </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>QXL 显示驱动</td>
+      <td>
+        用于 UEFI 启动方式的 Windows 虚拟机，安装后可在虚拟机控制台中获得更好的显示效果。
+        <Callout type="info">
+        QXL 显示驱动适用于采用 UEFI 启动方式的 Windows 虚拟机；采用 BIOS 启动方式的虚拟机无需安装该驱动。
+        </Callout>
       </td>
     </tr>
     <tr>

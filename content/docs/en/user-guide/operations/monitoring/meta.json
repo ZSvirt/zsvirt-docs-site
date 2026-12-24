@@ -5,7 +5,8 @@
     "resource-performance",
     "home-monitoring",
     "dual-management-node",
-    "host-hardware"
+    "host-hardware",
+    "metrics-reference"
   ],
   "pagesIndex": "index"
 }

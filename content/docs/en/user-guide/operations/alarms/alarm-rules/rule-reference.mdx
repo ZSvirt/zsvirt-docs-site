@@ -160,3 +160,15 @@ Sends a recovery notification when the monitored resource returns from an alarm 
     </tr>
   </tbody>
 </table>
+
+## Disk Abnormal Alarm Rules
+
+When you configure an alarm for host disk abnormalities, the platform determines whether to trigger the alarm based on whether a hot spare disk has taken over the disk, thereby avoiding repeated notifications for the same failure.
+
+-   **No Hot Spare Disk Has Taken Over**: The alarm is triggered according to the abnormal state of the disk.
+-   **Taken Over by a Hot Spare Disk**: The alarm is determined by the state of the hot spare disk that took over the disk. While the hot spare disk takes over the data, the original faulty disk is no longer reported repeatedly.
+
+<Callout type="info">
+-   This rule applies only to hosts that have a disk fault tolerance policy configured and have an available hot spare disk.
+-   If the hot spare disk itself becomes abnormal, alarms are still triggered normally according to the alarm that the hot spare disk belongs to.
+</Callout>

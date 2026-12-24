@@ -17,3 +17,12 @@ This chapter mainly provides recommendations for using snapshot features in prod
 6.  Explanation of the impact of deleting a snapshot on current operations:
 
     Generally, deleting a snapshot also deletes snapshots on its child branches and merges the data into the disk, which can generate additional disk I/O bandwidth, causing the business I/O to potentially slow down slightly.
+7.  Limitations on using incomplete snapshots:
+
+    -   Full VM restore is not supported for incomplete snapshots.
+    -   For snapshots that do not contain VM memory, you can select the disks to restore during the restore.
+    -   When you delete an incomplete VM snapshot, the disk snapshots still retained in it are also deleted.
+
+    <Callout type="info">
+    An incomplete snapshot is usually caused by the loss of some disk snapshots (for example, a disk has been deleted). Such a snapshot can be used to recover data on the remaining disks, but cannot be used as a rollback point for the whole VM. For how to view the snapshot status, see [View Snapshot](/en/docs/user-guide/compute/vm/snapshots/basic-operations/view).
+    </Callout>

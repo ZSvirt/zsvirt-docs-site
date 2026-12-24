@@ -10,7 +10,8 @@
     "operations",
     "system",
     "backup",
-    "bare-metal"
+    "bare-metal",
+    "release-notes"
   ],
   "pagesIndex": "index"
 }
