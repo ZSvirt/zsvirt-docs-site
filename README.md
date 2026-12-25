@@ -62,7 +62,7 @@ Canonical and alternate-language URLs use `https://docs.zsvirt.io`. Navigation t
 
 ## Production releases
 
-Pull requests run tests, type checks, a full production build, and browser tests for pages and search. In the official repository, pushes to `main` and manual runs on `main` can deploy to ECS after those checks pass. [Documentation CI](.github/workflows/ci.yml)
+[Documentation PR Checks](.github/workflows/ci.yml) runs tests, type checks, a full production build, and browser tests for pages and search. [Documentation Production Release](.github/workflows/release.yml) runs the same checks and can deploy to ECS on pushes to `main` or manual runs on `main` in the official repository.
 
 CI builds the whole site and packages new and changed files against the live release manifest. On ECS, the receiver assembles and verifies a complete release, activates it, and checks the site and search. A failed activation restores the previous release.
 
