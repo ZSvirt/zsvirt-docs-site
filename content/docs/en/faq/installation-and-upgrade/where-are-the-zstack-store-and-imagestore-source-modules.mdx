@@ -1,0 +1,19 @@
+---
+title: "Where are the source modules for zstack-store, zstack-store-client, and ImageStore?"
+---
+
+<HistoricalNamingNote locale="en" />
+
+## Overview
+
+`zstack-store.bin` and `zstack-store-client.bin` are deployment artifact names, not separate projects in the ZSvirt source tree. The ImageStore components delivered inside these artifacts are `zstore` (the ImageStore server) and `zstcli` (the ImageStore client and CLI).
+
+## Deployment layout
+
+- `zstack-store.bin` is a self-extracting installer. The release package uses an architecture-specific artifact as the ImageStore deployment source.
+- During client deployment, the same artifact is copied to the target host and temporarily named `zstack-store-client.bin`. There is no separate source module or independently built package specifically for this temporary client filename.
+- The installer selects the installation mode from its arguments. With no arguments it performs a client installation. The server installation mode uses `fsRootPath quota` and also generates the server-side `zstore.yaml` configuration.
+
+The released deployment package provides these ImageStore components as compiled binaries. When tracing an installation, follow the release artifact selected by the deployment tooling rather than looking for separate `zstack-store`, `zstack-store-client`, or `image-store` source projects in the core repository.
+
+For an example of the artifact selection and renaming logic, see [`imagestorebackupstorage.py`](https://github.com/ZSvirt/zsvirt-utility/blob/master/imagestorebackupstorage/ansible/imagestorebackupstorage.py) in the ZSvirt utility repository.

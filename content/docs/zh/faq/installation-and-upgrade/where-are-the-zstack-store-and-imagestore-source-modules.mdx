@@ -1,0 +1,19 @@
+---
+title: "在哪里查找 zstack-store、zstack-store-client 和 ImageStore 的源码模块？"
+---
+
+<HistoricalNamingNote locale="zh" />
+
+## 概述
+
+`zstack-store.bin` 和 `zstack-store-client.bin` 是部署产物的名称，并不是 ZSvirt 源码树中彼此独立的项目。这些产物中提供的 ImageStore 组件是 `zstore`（ImageStore 服务端）和 `zstcli`（ImageStore 客户端及命令行工具）。
+
+## 部署结构
+
+- `zstack-store.bin` 是自解压安装程序。发布包使用对应 CPU 架构的产物作为 ImageStore 的部署源。
+- 客户端部署时，部署工具会把同一个产物复制到目标主机，并临时命名为 `zstack-store-client.bin`。不存在仅对这个临时客户端文件名单独维护的源码模块或独立构建包。
+- 安装程序根据参数选择安装模式。不带参数时执行客户端安装；服务端安装模式使用 `fsRootPath quota` 参数，并生成服务端使用的 `zstore.yaml` 配置。
+
+发布用的部署包以编译后的二进制文件形式提供这些 ImageStore 组件。排查安装过程时，请沿部署工具实际选择的发布产物进行追踪，而无需在核心仓库中寻找名为 `zstack-store`、`zstack-store-client` 或 `image-store` 的独立源码项目。
+
+产物选择和重命名的实现示例可参见 ZSvirt 工具仓库中的 [`imagestorebackupstorage.py`](https://github.com/ZSvirt/zsvirt-utility/blob/master/imagestorebackupstorage/ansible/imagestorebackupstorage.py)。
