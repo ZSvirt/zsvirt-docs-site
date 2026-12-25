@@ -2,9 +2,13 @@
 title: 'Restore from Backup Data'
 ---
 
-In the event of a disaster in the local data center, you can rely on the platform's database backup data to rebuild the data center and restore business. You can quickly restore the whole environment from an existing platform database backup using the initialization wizard.
+After a disaster at the local data center, use the initialization wizard to restore the resource configuration from a platform database backup. This helps you rebuild the data center and resume operations.
 
-You have at least one valid platform backup.
+## Prerequisites
+
+Make sure you have a valid platform database backup.
+
+## Procedure
 
 1.  In the Welcome to Initialization Wizard dialog, choose **Restore from Backup Data**.
 
@@ -17,15 +21,12 @@ You have at least one valid platform backup.
     -   **SSH Port**: SSH port of the backup storage. Default is 22.
     -   **Username**: Username of the backup storage.
     -   **Password**: Password of the backup storage.
+
 4.  Click **Test Connection** to validate network connectivity to the backup storage.
 
-5.  After successful connection, set the following parameters to complete backup data configurations:
+5.  Once the connection succeeds, select the backup to restore.
 
-    -   **Database Backup**: Select a platform backup data.
-
-        <Callout type="info">
-        To avoid management node start failure due to insufficient licensed quota, select the appropriate data to restore. You can click **Update License** to renew your licensed quota.
-        </Callout>
+    -   **Database Backup**: Select the platform database backup to restore.
 
 6.  Review the configuration and click **OK**.
 
@@ -37,4 +38,4 @@ You have at least one valid platform backup.
 
 8.  After the platform database is successfully restored, click **Log in Again**.
 
-After platform database recovery, all resources on the platform will be recovered to the state at which the backup is created. Click **Scan Backup Data** in the local backup storage to obtain real-time backup data.
+After the restore, the platform reflects the resource configuration at the time of the backup. Click **Scan Backup Data** on the local backup storage page to refresh the backup inventory.

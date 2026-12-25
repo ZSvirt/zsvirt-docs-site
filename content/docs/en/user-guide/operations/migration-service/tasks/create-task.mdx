@@ -2,8 +2,6 @@
 title: 'Create a Migration Task'
 ---
 
-Ensure that you have sufficient license capacity for the migration service.
-
 1.  In the navigation pane, select **O&M Management** &gt; **Migration Task** &gt; **All Tasks**.
 
 2.  On the All Tasks page, click **Create Migration Task**.
@@ -11,15 +9,12 @@ Ensure that you have sufficient license capacity for the migration service.
 3.  In the Create Migration Task dialog, complete the source platform configurations:
 
     -   **Source Platform**: Select the source platform.
-    -   **Source VM**: Add the source virtual machine you want to migrate.
+    -   **Source VM**: Add the source VMs you want to migrate.
 
         <Callout type="info">
-        The disk capacity of the source VM cannot exceed the limit defined by the license type. Additional capacity requires a separate license.
+        You can migrate up to 100 VMs with the open-source edition of ZSvirt. Each VM can have up to 5 TB of total disk capacity.
         </Callout>
 
-        -   Trial License: Disk capacity limit is 1 TB.
-        -   Production License: Disk capacity limit is 5 TB.
-    -   **Migration Authorization Type**: Select the license type.
 4.  Click **Next**.
 
 5.  Configure the target platform.
@@ -38,9 +33,10 @@ Ensure that you have sufficient license capacity for the migration service.
 
                 -   Clone Network Configuration: After cloning, the target virtual machine will retain the same IP address as the source VM by default. The netmask and gateway must be manually entered.
                 -   Clone MAC Address: The target MAC address of the virtual machine remains the same as that of the source virtual machine.
-                <Callout type="info">
+
+                <Callout type="warning">
                 -   When you select Clone Network Configuration, the platform assigns a temporary IP address to the virtual machine based on network properties to ensure data synchronization. You can also manually specify an IP address on the virtual machine configuration confirmation page.
-                -   When you select Clone Network Configuration, power off the source virtual machine before the formal cutover to avoid IP address conflicts.
+                -   If you select **Clone Network Configuration**, we recommend shutting down the source VM before cutover to avoid IP address conflicts.
                 </Callout>
             -   **Destination IP Address**: Specify the destination IP address for the virtual machine.
         -   **Temporary Network Port Group**: When you select **Clone Network Configuration**, you must configure a temporary network port group. A DHCP-enabled port group is recommended. By default, the target network port group is used. If the target port group does not have DHCP enabled, you must manually assign a temporary IP address.
@@ -63,6 +59,7 @@ Ensure that you have sufficient license capacity for the migration service.
             -   When disabled: The "Delete cutover program only" option will not be available when deleting the migration task.
         -   **Auto Shut Down Source VM**: When enabled, the system shuts down the source VM before executing the cutover task.
         -   **Auto Install VMTools**: When enabled, the system automatically installs VMTools after the target VM operating system conversion is complete.
+
 6.  Click **Next**.
 
 7.  Review the configuration and click **OK**.

@@ -2,9 +2,8 @@
 title: 'New Backup Plan'
 ---
 
--   Make sure the platform has sufficient authorized backup quota.
 -   Make sure the virtual machines to be backed up are in a running or paused state and are not associated with any other backup plans.
--   You cannot associate a backup plan with a virtual machine, if it uses ZHPS distributed storage.
+-   You cannot assign a backup plan to a VM that uses ZHPS distributed storage.
 
 1.  In the navigation pane, choose **Data Protection** &gt; **Backup Plan**.
 
@@ -35,10 +34,9 @@ title: 'New Backup Plan'
     -   **Virtual Machine**: Add virtual machines that need to be backed up, and set the backup priority as needed.
 
         <Callout type="info">
-        -   The number of selected virtual machines must not exceed the authorized backup quota.
-        -   If the selected virtual machine already has backup data, creating a new backup plan will not additionally consume authorized backup quota.
-        -   By default, the entire VM is backed up. However, shared disks and RDM disks attached to VMs are excluded form backup.
+        By default, the backup includes the entire VM except for shared disks and RDM disks.
         </Callout>
+
 5.  Review the configuration and click **Next**.
 
 6.  For **Backup Configuration**, set the following parameters:
