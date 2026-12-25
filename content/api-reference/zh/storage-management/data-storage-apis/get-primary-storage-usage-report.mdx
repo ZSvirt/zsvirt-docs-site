@@ -72,23 +72,4 @@ curl -H "Content-Type: application/json;charset=UTF-8" \
 |opaque|LinkedHashMap|保留字段，默认为null|4.7.21|
 |cause|ErrorCode|根错误，引发当前错误的源错误，若无原错误，该字段为null|4.7.21|
 
-## SDK示例
-Java SDK
-
-```
-GetPrimaryStorageLicenseInfoAction action = new GetPrimaryStorageLicenseInfoAction();
-action.uuid = "9b624d6e4ca53a4aa10bfc341281d0ef";
-action.sessionId = "b86c9016b4f24953a9edefb53ca0678c";
-GetPrimaryStorageLicenseInfoAction.Result res = action.call();
-```
-
-Python SDK
-
-```
-GetPrimaryStorageLicenseInfoAction action = GetPrimaryStorageLicenseInfoAction()
-action.uuid = "9b624d6e4ca53a4aa10bfc341281d0ef"
-action.sessionId = "b86c9016b4f24953a9edefb53ca0678c"
-GetPrimaryStorageLicenseInfoAction.Result res = action.call()
-```
-
 </APIPage>

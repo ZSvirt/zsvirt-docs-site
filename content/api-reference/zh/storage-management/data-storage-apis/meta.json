@@ -19,7 +19,6 @@
     "primary-storage-migrate-volume",
     "primary-storage-migrate-vm",
     "get-primary-storage-candidates-for-vm-migration",
-    "get-primary-storage-license-info",
     "get-primary-storage-usage-report",
     "add-external-primary-storage",
     "discover-external-primary-storage",

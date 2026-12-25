@@ -37,10 +37,10 @@ If you want to reuse the configuration of a virtual machine, you can clone the v
         -   Auto Allocated: The cloned VM and its disks will use the same data storage as the source VM and its disks.
         -   Manual Allocation: The cloned VM and its disks will use the data storage you specify.
         <Callout type="info">
-        </Callout>
         1.  You can only specify data storage when using full clone.
         2.  If Disk 1 of the source VM uses local storage while the other disks use different types of data storage, the clone operation will fail if local storage is unavailable.
         3.  When specifying SAN storage as the data storage, you can set separate provisioning methods for Disk 1 and other disks.
+        </Callout>
     -   **NIC Configuration**: Configure the NIC parameters of the cloned virtual machines, including the host name, port group, and specified IP address.
 
         -   **Host Name**: Set the host name of the cloned virtual machine. When cloning multiple VMs, specify a host name for each VM or follow the name suffix rule to distinguish the virtual machines.

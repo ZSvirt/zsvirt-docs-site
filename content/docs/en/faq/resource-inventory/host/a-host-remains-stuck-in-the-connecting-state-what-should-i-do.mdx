@@ -4,21 +4,9 @@ title: "A host remains stuck in the Connecting state. What should I do?"
 
 <HistoricalNamingNote locale="en" />
 
-There are five common causes for a host remaining stuck in the Connecting state. Identify the applicable cause and follow the corresponding solution to resolve the issue.
+If a host remains in the Connecting state, check the following four possible causes.
 
 ## Cause 1
-The license capacity is inconsistent between the two Management Nodes, causing the host to remain stuck in the Connecting state.
-
-## Solution
-1.  Log in to both Management Nodes and run the following command to clear the license:
-
-    ```
-    [root@localhost ~]# zstack-ctl clear_license
-    ```
-
-2.  Log in to the virtualization platform using the virtual IP address. In the License Management interface, click **Upload License** in the upper-right corner. In the Upload License dialog box, upload the new license from your local machine.
-
-## Cause 2
 The root disk of the host system is full.
 
 ## Solution
@@ -35,7 +23,7 @@ The root disk of the host system is full.
 
 3.  Delete large files from the `/var/lib/zstack/prometheus/data2` directory as needed. This directory stores monitoring data for the virtualization platform.
 
-## Cause 3
+## Cause 2
 The host password was changed at the OS level but not updated in the UI.
 
 ## Solution
@@ -45,7 +33,7 @@ The host password was changed at the OS level but not updated in the UI.
 
 -   Update the password for the Standalone Image Storage in the Image Storage settings. For Ceph-type Image Storage, update the root password of the monitoring node.
 
-## Cause 4
+## Cause 3
 The Management Node queue is stuck.
 
 ## Solution
@@ -70,7 +58,7 @@ The Management Node queue is stuck.
     [root@localhost ~]# zsha2 stop-node;zsha2 start-node
     ```
 
-## Cause 5
+## Cause 4
 The host reconnection fails with a `Too many open files` error. This may be caused by too many open file handles on the host.
 
 ## Solution

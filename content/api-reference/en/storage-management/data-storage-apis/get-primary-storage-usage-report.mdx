@@ -72,23 +72,4 @@ Response Example
 |opaque|LinkedHashMap|Reserved field, defaults to null|4.7.21|
 |cause|ErrorCode|Root cause, the source error that caused the current error. If there is no original error, this field is null|4.7.21|
 
-## SDK Examples
-Java SDK
-
-```
-GetPrimaryStorageLicenseInfoAction action = new GetPrimaryStorageLicenseInfoAction();
-action.uuid = "9b624d6e4ca53a4aa10bfc341281d0ef";
-action.sessionId = "b86c9016b4f24953a9edefb53ca0678c";
-GetPrimaryStorageLicenseInfoAction.Result res = action.call();
-```
-
-Python SDK
-
-```
-GetPrimaryStorageLicenseInfoAction action = GetPrimaryStorageLicenseInfoAction()
-action.uuid = "9b624d6e4ca53a4aa10bfc341281d0ef"
-action.sessionId = "b86c9016b4f24953a9edefb53ca0678c"
-GetPrimaryStorageLicenseInfoAction.Result res = action.call()
-```
-
 </APIPage>
