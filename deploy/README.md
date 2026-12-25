@@ -4,7 +4,7 @@ The site is a static export plus a Node.js 26 search service. Serve `out/` throu
 
 ## Official release workflow
 
-Pull requests run tests, type checks, a static build, and browser checks without deployment credentials. Changes merged into `main` run the same checks, compare their complete output with the live release manifest, and upload only a delta archive plus release metadata to GitHub Actions artifacts. The deployment job downloads that delta and sends it to ECS. Manual workflow dispatch can rebuild and deploy `main`. There is no scheduled production deployment.
+[Documentation PR Checks](../.github/workflows/ci.yml) runs tests, type checks, a static build, and browser checks without deployment credentials. [Documentation Production Release](../.github/workflows/release.yml) runs the same checks on pushes to `main`, compares the complete output with the live release manifest, and uploads a delta archive plus release metadata to GitHub Actions artifacts. The deployment job downloads that delta and sends it to ECS. Manual workflow dispatch can rebuild and deploy `main`. There is no scheduled production deployment.
 
 A deployment runs on a GitHub-hosted runner. The production environment supplies `DOCS_DEPLOY_HOST`, `DOCS_DEPLOY_USER`, `DOCS_DEPLOY_PORT`, `DOCS_DEPLOY_KEY` and `DOCS_DEPLOY_KNOWN_HOSTS`. Credentials are never available to pull-request jobs. Repository maintainers protect `main` and the deployment environment.
 

@@ -1,0 +1,34 @@
+name: Validate documentation
+description: Test and build the documentation site and verify standalone pages and search.
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .node-version
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash
+    - run: pnpm test
+      shell: bash
+    - run: pnpm test:terraform
+      shell: bash
+    - run: pnpm types:check
+      shell: bash
+    - run: pnpm exec playwright install --with-deps chromium
+      shell: bash
+    - run: sudo apt-get install -y fonts-noto-cjk
+      shell: bash
+    - run: pnpm build
+      shell: bash
+    - name: Verify standalone pages and search
+      shell: bash
+      run: |
+        pnpm preview &
+        preview_pid=$!
+        trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+        node --input-type=module -e 'const until=Date.now()+45000; let last; while(Date.now()<until){try{const r=await fetch("http://127.0.0.1:4322/health"); if(r.ok){const h=await r.json(); if(h.ready) process.exit(0);} }catch(e){last=e;} await new Promise(r=>setTimeout(r,500));} throw new Error(`Preview did not become ready: ${last}`);'
+        pnpm test:site:e2e
+        pnpm test:search:e2e
