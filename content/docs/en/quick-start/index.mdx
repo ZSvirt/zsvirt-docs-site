@@ -303,7 +303,7 @@ Add a **local datastore** by entering a **name** and a **mount path**, then clic
 
 <Callout type="warn" title="Note">
 
-- Local datastores are fine for single-host verification but cannot be used to test cross-host migration.
+- Verifying live migration of VMs on local storage requires at least two hosts.
 - Shared storage must be accessible from all target hosts.
 - Do not reuse the system root directory or a temporary directory as the datastore path.
 
