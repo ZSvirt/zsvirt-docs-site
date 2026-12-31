@@ -70,8 +70,7 @@ A new virtual machine that you'll be able to customize CPU, memory, storage, and
 
         -   Data disk addition methods: new disk, disk image, existing disk, and RDM disk.
         -   By default, data disks use Virtio bus type on Linux and Windows systems, while only IDE is supported for Other systems.
-        -   When the storage location is ZHPS distributed storage, the data disk's bus type only supports Virtio.
-        -   You can share a disk when the storage location is ZCE distributed storage and the bus type is Virtio SCSI.
+        -   You can share a disk when the storage location is Ceph distributed storage and the bus type is Virtio SCSI.
         -   You can share a disk when the storage location is SAN storage, the bus type is Virtio SCSI, and the provision method is thick provision.
         -   You cannot modify the bus type or QoS of a shared disk.
     4.  NIC 1: Customize the VM NIC IP address and features.

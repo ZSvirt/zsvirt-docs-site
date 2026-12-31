@@ -2,12 +2,12 @@
 title: 'Hot Migration Across Data Storage of the Same Type'
 ---
 
--   Make sure the data storage where the virtual machine resides meet the storage combination requirements.
+-   Make sure the source and destination storage types form a supported combination.
 
-    Supported storage combination:
+    Supported storage combinations:
 
     -   Hot migration from local storage to local storage
-    -   Hot migration from ZCE distributed storage to ZCE distributed storage
+    -   Hot migration from Ceph distributed storage to Ceph distributed storage
     -   Hot migration from NFS to NFS
     -   Hot migration from SAN storage to SAN storage
 -   Before you migrate a virtual machine, detach the shared disks, ISOs, or peripheral devices (if any) from the virtual machine first.
@@ -17,7 +17,7 @@ title: 'Hot Migration Across Data Storage of the Same Type'
     -   VF NIC VM migration may fail if the internal driver version of the VM is too low. Check and update the driver version as needed
 -   If the selected virtual machine has associated with VM scheduling policies, modify these policies based on your business needs to avoid policy conflicts.
 -   For hot migration across data storage of the same type, you can only migrate the entire virtual machine.
--   Before you hot migrate a virtual machine across distributed storage, make sure that the monitor nodes of these two distributed storage can communicate with each other.
+-   Before migrating a running VM between Ceph clusters, make sure the monitor nodes of the two clusters can communicate with each other.
 
 1.  In the navigation pane, choose **Inventory** &gt; **VM and Host**.
 
@@ -25,11 +25,11 @@ title: 'Hot Migration Across Data Storage of the Same Type'
 
 3.  In the Change Host and Data Storage dialog, choose the destination data storage and destination host and set a migration bandwidth as needed.
 
-    -   For hot migration from ZCE distributed storage to ZCE distributed storage, you can specify disk 1 storage pool and choose whether to migrate the attached data disks.
+    -   When migrating a running VM between Ceph clusters, you can specify the storage pool for disk 1 and choose whether to migrate attached data disks.
     -   If the migration is blocked because the VM has been high-loaded for a long time, you can enable auto-converge to improve the success rate of the migration.
 4.  Review the configuration and click **OK**.
 
-    <Callout type="info">
+    <Callout type="warning">
     -   If the virtual machines have VF NICs attached, depending on the actual network environment, short network interruptions may occur during the migration of VMs with VF NICs attached. Proceed with caution.
     -   If the virtual machines have snapshots, migrating storage while the VMs are running will delete these snapshots. Proceed with caution. To keep snapshots, shut down VMs before the migration.
     </Callout>
