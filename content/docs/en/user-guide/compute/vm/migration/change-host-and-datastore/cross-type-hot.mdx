@@ -2,14 +2,14 @@
 title: 'Hot Migration Across Data Storage of Different Types'
 ---
 
--   Make sure the data storage where the virtual machine resides meet the storage combination requirements.
+-   Make sure the source and destination storage types form a supported combination.
 
-    Supported storage combination:
+    Supported storage combinations:
 
-    -   Hot migration between ZCE distributed storage and SAN storage
-    -   Hot migration between ZCE distributed storage and NFS storage
+    -   Hot migration between Ceph distributed storage and SAN storage
+    -   Hot migration between Ceph distributed storage and NFS storage
     -   Hot migration between local storage and SAN storage
-    -   Hot migration between local storage and ZCE distributed storage
+    -   Hot migration between local storage and Ceph distributed storage
     -   Hot migration between local storage and NFS storage
     -   Hot migration between SAN storage and NFS storage
 -   Before you migrate a virtual machine, detach the shared disks, ISOs, or peripheral devices (if any) from the virtual machine first.
@@ -26,11 +26,11 @@ title: 'Hot Migration Across Data Storage of Different Types'
 
 3.  In the Change Host and Data Storage dialog, choose the destination data storage and destination host and set a migration bandwidth as needed.
 
-    -   If you hot migrate a virtual machine from a SAN storage, local storage, or an NFS storage to a ZCE distributed storage, you can specify a disk 1 pool for the disks to be migrated.
+    -   When migrating a running VM from SAN, local storage, or NFS to Ceph distributed storage, you can specify the destination storage pool for disk 1.
     -   If the migration is blocked because the VM has been high-loaded for a long time, you can enable auto-converge to improve the success rate of the migration.
 4.  Review the configuration and click **OK**.
 
-    <Callout type="info">
+    <Callout type="warning">
     -   If the virtual machines have VF NICs attached, depending on the actual network environment, short network interruptions may occur during the migration of VMs with VF NICs attached. Proceed with caution.
     -   If the virtual machines have snapshots, migrating storage while the VMs are running will delete these snapshots. Proceed with caution. To keep snapshots, shut down VMs before the migration.
     </Callout>

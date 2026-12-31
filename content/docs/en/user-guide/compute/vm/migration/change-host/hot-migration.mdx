@@ -4,7 +4,7 @@ title: 'Hot Migration'
 
 Hot migration migrates a running virtual machine. This action mainly copies the CPU register status and memory information.
 
--   The virtual machine's data storage is local storage, NFS, ZCE distributed storage, SAN storage, or ZHPS distributed storage.
+-   The virtual machine uses local storage, NFS, Ceph distributed storage, or SAN storage.
 -   Before you hot migrate a virtual machine, detach the data disks, ISOs, or peripheral devices (if any) from the virtual machine first. If the virtual machine uses a local storage, you can hot migrate the virtual machine with local data disks attached. If the virtual machine uses a shared storage, you can hot migrate the virtual machine with local data disks, shared disks, and ISOs attached.
 -   If vNUMA is enabled for a virtual machine, make sure the pNUMA architecture of the destination host is consistent with that of the source host.
 -   Before you hot migrate a virtual machine with VF NICs attached, make sure:
